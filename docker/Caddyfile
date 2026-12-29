@@ -32,9 +32,15 @@
 	}
 
 	handle {
-		# Single-page app: every path without a file is served index.html. The legal pages are
-		# static files at /<page>/ and /<page>/<lang>/ (legal/, written by the Vite build).
-		try_files {path} {path}/index.html /index.html
+		# The editor lives at / only. The legal pages are static files at /<page>/ and
+		# /<page>/<lang>/ (legal/, written by the Vite build).
+		try_files {path} {path}/index.html
+		file_server
+	}
+
+	# Unknown paths get the 404 page with a real 404 status.
+	handle_errors 404 {
+		rewrite * /404.html
 		file_server
 	}
 }
