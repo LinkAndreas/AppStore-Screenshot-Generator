@@ -1,9 +1,9 @@
 import type { Plugin } from 'vite';
-import { renderLegalPages } from './render';
+import { renderLegalPages, renderSitemap } from './render';
 
 /**
  * Serves the static legal pages (/imprint/, /privacy/, /versions/ and their /<lang>/ pages) in the
- * dev server and writes them into dist/ as <page>/<lang>/index.html at build time.
+ * dev server and writes them into dist/ as <page>/<lang>/index.html at build time, with sitemap.xml.
  */
 export function legalPages(): Plugin {
   return {
@@ -26,6 +26,7 @@ export function legalPages(): Plugin {
       for (const [fileName, source] of Object.entries(renderLegalPages())) {
         this.emitFile({ type: 'asset', fileName, source });
       }
+      this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: renderSitemap() });
     },
   };
 }
