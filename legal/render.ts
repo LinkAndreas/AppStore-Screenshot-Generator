@@ -179,6 +179,7 @@ function renderDocument(page: Page, lang: Lang, meta: string, body: string) {
   const title = pageTitle(page, lang);
   const alternates = languages
     .map((l) => `<link rel="alternate" hreflang="${htmlLang(l.code)}" href="${site.url}${pagePath(page, l.code).slice(1)}" />`)
+    .concat(`<link rel="alternate" hreflang="x-default" href="${site.url}${pagePath(page, 'en').slice(1)}" />`)
     .join('\n    ');
   const footerLinks = pages
     .map((p) => `<a href="${pagePath(p, lang)}"${p === page ? ' aria-current="page"' : ''}>${pageTitle(p, lang)}</a>`)
@@ -305,6 +306,16 @@ function renderRedirect(page: Page) {
     <ul>${links}</ul>
   </body>
 </html>
+`;
+}
+
+/** The editor and every legal page; the redirects without a language are noindex and stay out. */
+export function renderSitemap() {
+  const urls = [site.url, ...pages.flatMap((page) => languages.map((l) => `${site.url}${pagePath(page, l.code).slice(1)}`))];
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((url) => `  <url><loc>${url}</loc></url>`).join('\n')}
+</urlset>
 `;
 }
 
