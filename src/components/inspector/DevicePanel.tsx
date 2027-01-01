@@ -3,6 +3,7 @@ import type { ScreenConfig } from '../../store/ConfigContext';
 import { DEVICES, DEVICE_LAYOUT, bezelsForDevice, getBezelSpec, offsetLimit, type DeviceType } from '../../shared/layout';
 import { matchPreset, presetValues, presetsForDevice } from '../../shared/layoutPresets';
 import { acceptedSizesText } from '../../utils/imageValidation';
+import { useIsMobile } from '../../hooks/useIsMobile';
 import { ScreenArtwork } from '../ScreenArtwork';
 import { Group, Row, Segmented, Slider } from './controls';
 
@@ -18,6 +19,7 @@ const TILE_HEIGHT = 104;
 
 /** Device tab: layout presets, fine placement, the screenshot and the frame. */
 export const DevicePanel = ({ screen, device, update, onUpload, t }: Props) => {
+  const isMobile = useIsMobile();
   const spec = DEVICES[device];
   const layout = DEVICE_LAYOUT[device];
   const maxOffset = offsetLimit(device);
@@ -122,7 +124,7 @@ export const DevicePanel = ({ screen, device, update, onUpload, t }: Props) => {
           onChange={v => update({ offsetY: Math.round(v) })}
         />
         <p className="hint" style={{ display: 'flex', gap: 6, alignItems: 'flex-start' }}>
-          <Move size={13} style={{ flexShrink: 0, marginTop: 2 }} /> {t('device.nudgeHint')}
+          <Move size={13} style={{ flexShrink: 0, marginTop: 2 }} /> {t(isMobile ? 'device.dragHint' : 'device.nudgeHint')}
         </p>
       </Group>
 

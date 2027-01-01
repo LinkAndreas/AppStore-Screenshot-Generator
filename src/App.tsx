@@ -4,83 +4,71 @@ import { CanvasRenderer } from './components/CanvasRenderer';
 import { BottomBar } from './components/BottomBar';
 import { ZoomControls } from './components/ZoomControls';
 import { ProcessingOverlay } from './components/ProcessingOverlay';
-import { TutorialOverlay } from './components/TutorialOverlay';
 import { ErrorToast } from './components/ErrorToast';
 import { WhatsNew } from './components/WhatsNew';
 import { useConfig } from './store/ConfigContext';
 import { Settings, Image as ImageIcon, Palette } from 'lucide-react';
 
-import React, { useState, useEffect } from 'react';
-
-function useIsMobile() {
-  const [isMobile, setIsMobile] = useState(window.innerWidth <= 1024);
-  useEffect(() => {
-    let timeoutId: number;
-    const handleResize = () => {
-      clearTimeout(timeoutId);
-      timeoutId = window.setTimeout(() => setIsMobile(window.innerWidth <= 1024), 50);
-    };
-    window.addEventListener('resize', handleResize);
-    return () => {
-      clearTimeout(timeoutId);
-      window.removeEventListener('resize', handleResize);
-    };
-  }, []);
-  return isMobile;
-}
+import { useIsMobile } from './hooks/useIsMobile';
+import { TopBar } from './components/TopBar';
+import { ScreenActions } from './components/ScreenActions';
+import type React from 'react';
 
 function App() {
-  const { mobileTab, setMobileTab, mobileSheetHeight, selectedScreenId, t } = useConfig();
+  const { mobileTab, setMobileTab, mobileSheetHeight, screens, selectedScreenId, setSelectedScreenId, t } = useConfig();
   const isMobile = useIsMobile();
 
-  const showRightSidebar = !isMobile || (mobileTab === 'customize' && selectedScreenId);
+  // Style needs a screen: without one the tab is off, and opening it picks the first if none is selected.
+  const hasScreens = screens.length > 0;
+  const tab = mobileTab === 'customize' && !hasScreens ? 'editor' : mobileTab;
+  const openStyle = () => {
+    if (!screens.some(s => s.id === selectedScreenId)) setSelectedScreenId(screens[0].id);
+    setMobileTab('customize');
+  };
 
   return (
     <div 
-      className={`layout mobile-tab-${mobileTab}`}
+      className={`layout mobile-tab-${tab}`}
       style={{ '--sheet-height': `${mobileSheetHeight}dvh` } as React.CSSProperties}
     >
+      {isMobile && <TopBar />}
       <LeftSidebar />
-      <main className="main-content">
-        {(mobileTab !== 'setup' || !isMobile) && (
-          <>
-            <div className="canvas-area">
-              <CanvasRenderer />
-              <ZoomControls />
-            </div>
-            <BottomBar />
-          </>
-        )}
+      {/* On phones Project covers the canvas instead of replacing it: exports read the screens from it. */}
+      <main className="main-content" inert={isMobile && tab === 'setup'}>
+        <CanvasRenderer />
+        {!isMobile && hasScreens && <ZoomControls />}
+        {isMobile && tab !== 'customize' && <ScreenActions />}
+        <BottomBar />
       </main>
-      {showRightSidebar && <RightSidebar />}
+      {(!isMobile || tab === 'customize') && <RightSidebar />}
       <ProcessingOverlay />
-      <TutorialOverlay />
       <ErrorToast />
       <WhatsNew />
 
-      <div className="mobile-nav">
+      <nav className="mobile-nav">
         <button 
-          className={mobileTab === 'setup' ? 'active' : ''} 
+          className={tab === 'setup' ? 'active' : ''} 
           onClick={() => setMobileTab('setup')}
         >
-          <Settings size={20} />
+          <Settings size={22} />
           <span>{t('nav.setup')}</span>
         </button>
         <button 
-          className={mobileTab === 'editor' ? 'active' : ''} 
+          className={tab === 'editor' ? 'active' : ''} 
           onClick={() => setMobileTab('editor')}
         >
-          <ImageIcon size={20} />
+          <ImageIcon size={22} />
           <span>{t('nav.editor')}</span>
         </button>
         <button 
-          className={mobileTab === 'customize' ? 'active' : ''} 
-          onClick={() => setMobileTab('customize')}
+          className={tab === 'customize' ? 'active' : ''} 
+          disabled={!hasScreens}
+          onClick={openStyle}
         >
-          <Palette size={20} />
+          <Palette size={22} />
           <span>{t('nav.customize')}</span>
         </button>
-      </div>
+      </nav>
     </div>
   );
 }

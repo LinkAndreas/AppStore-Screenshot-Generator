@@ -4,10 +4,13 @@ import { createScreen } from '../store/screenFactory';
 import { X, Plus, ImagePlus } from 'lucide-react';
 import { SCREEN_DIMENSIONS } from '../constants';
 import { ScreenArtwork } from './ScreenArtwork';
+import { useIsMobile } from '../hooks/useIsMobile';
 import { checkScreenshot } from '../utils/imageValidation';
 
 export const BottomBar = () => {
-  const { screens, selectedScreenId, setSelectedScreenId, removeScreen, addScreen, batchAddScreens, reorderScreens, activeDeviceType, activeLocalizationId, getDefaultTypography, setMobileTab, setRightSidebarTab, setAppError, t } = useConfig();
+  const { screens, selectedScreenId, setSelectedScreenId, removeScreen, addScreen, batchAddScreens, reorderScreens, activeDeviceType, activeLocalizationId, getDefaultTypography, setAppError, t } = useConfig();
+  const isMobile = useIsMobile();
+  const thumbHeight = isMobile ? 64 : 128;
   const [draggedIndex, setDraggedIndex] = useState<number | null>(null);
   const [dragOverIndex, setDragOverIndex] = useState<number | null>(null);
   const [isDropping, setIsDropping] = useState(false);
@@ -76,11 +79,9 @@ export const BottomBar = () => {
   const getTransform = (index: number) => {
     if (draggedIndex === null || dragOverIndex === null || draggedIndex === dragOverIndex) return undefined;
 
-    const isMobile = window.innerWidth <= 1024;
-    const thumbHeight = isMobile ? 90 : 140;
     const canvasDim = SCREEN_DIMENSIONS[activeDeviceType];
     const thumbWidth = (canvasDim.width / canvasDim.height) * thumbHeight;
-    const ITEM_WIDTH = thumbWidth + 16; // width + 16px gap
+    const ITEM_WIDTH = thumbWidth + 12; // width + the gap in .bottom-bar-scroll
 
     if (draggedIndex < dragOverIndex) {
       if (index > draggedIndex && index <= dragOverIndex) {
@@ -100,22 +101,14 @@ export const BottomBar = () => {
     return undefined;
   };
 
-  const isMobile = window.innerWidth <= 1024;
-  const thumbHeight = isMobile ? 90 : 140;
-  const canvasDimForRef = SCREEN_DIMENSIONS[activeDeviceType];
-  const refThumbWidth = Math.min((canvasDimForRef.width / canvasDimForRef.height) * thumbHeight, 110);
+  // The start page's upload button uses this input too, so it is there before the filmstrip is.
+  const input = <input id="batch-import-input" type="file" multiple accept="image/png,image/jpeg" style={{ display: 'none' }} onChange={handleBatchImport} />;
+  if (screens.length === 0) return input;
 
   return (
     <div className="bottom-bar">
+      {input}
       <div className="bottom-bar-scroll">
-        <label className="bottom-bar-add" style={{ minWidth: `${refThumbWidth}px`, height: `${thumbHeight}px` }}>
-          <input id="batch-import-input" type="file" multiple accept="image/png,image/jpeg" style={{ display: 'none' }} onChange={handleBatchImport} />
-          <ImagePlus size={18} strokeWidth={1.5} />
-          <span style={{ fontSize: isMobile ? '10px' : '12px' }}>{t('bottomBar.batchImport')}</span>
-        </label>
-
-        <div className="bottom-bar-divider" />
-
         {screens.map((screen, index) => {
           const canvasDim = SCREEN_DIMENSIONS[activeDeviceType];
           const thumbWidth = (canvasDim.width / canvasDim.height) * thumbHeight;
@@ -124,7 +117,7 @@ export const BottomBar = () => {
           return (
             <div
               key={screen.id}
-              draggable
+              draggable={!isMobile}
               onDragStart={(e) => handleDragStart(e, index)}
               onDragOver={(e) => handleDragOver(e, index)}
               onDrop={(e) => handleDrop(e, index)}
@@ -138,13 +131,7 @@ export const BottomBar = () => {
             >
               <div 
                 className={`bottom-bar-item ${selectedScreenId === screen.id ? 'active' : ''}`}
-                onClick={() => {
-                  setSelectedScreenId(screen.id);
-                  if (window.innerWidth <= 1024) {
-                    setMobileTab('customize');
-                    setRightSidebarTab('style');
-                  }
-                }}
+                onClick={() => setSelectedScreenId(screen.id)}
                 style={{
                   width: '100%',
                   height: '100%',
@@ -171,23 +158,30 @@ export const BottomBar = () => {
                 />
                 <span className="thumb-index">{index + 1}</span>
               </div>
-              <button 
-                className="thumb-delete" 
+              {!isMobile && <button
+                className="thumb-delete"
+                aria-label={t('screen.delete')}
                 onClick={(e) => {
                   e.stopPropagation();
                   removeScreen(screen.id);
                 }}
               >
                 <X size={12} />
-              </button>
+              </button>}
               </div>
             </div>
           );
         })}
-        <button className="bottom-bar-add" style={{ minWidth: `${refThumbWidth}px`, height: `${thumbHeight}px` }} onClick={addScreen}>
-          <Plus size={isMobile ? 16 : 18} strokeWidth={1.5} />
-          <span style={{ fontSize: isMobile ? '10px' : '12px' }}>{t('bottomBar.addScreen')}</span>
-        </button>
+        <div className="bottom-bar-tools">
+          <label className="bottom-bar-add" htmlFor="batch-import-input" title={t('bottomBar.batchImport')}>
+            <ImagePlus size={isMobile ? 24 : 18} strokeWidth={1.75} aria-hidden={!isMobile} aria-label={isMobile ? t('bottomBar.batchImport') : undefined} />
+            {!isMobile && t('bottomBar.batchImport')}
+          </label>
+          <button className="bottom-bar-add" onClick={addScreen} title={t('bottomBar.addScreen')} aria-label={t('bottomBar.addScreen')}>
+            <Plus size={isMobile ? 26 : 18} strokeWidth={1.75} />
+            {!isMobile && t('bottomBar.addScreen')}
+          </button>
+        </div>
       </div>
     </div>
   );

@@ -77,8 +77,8 @@ export const DeviceFrame = ({ bezel, screenshotSrc, screenId, onFileSelect }: De
             alignItems: 'center',
             justifyContent: 'center',
             gap: screen.width * 0.03,
-            background: 'linear-gradient(160deg, #2c2c2e, #1c1c1e)',
-            color: 'rgba(255,255,255,0.55)',
+            background: '#24282b',
+            color: 'rgba(255,255,255,0.7)',
             cursor: onFileSelect ? 'pointer' : 'default',
           }}
         >

@@ -48,6 +48,8 @@ export interface ScreenEditing {
   subtitlePlaceholder: string;
   /** On-screen pixels per artwork pixel (canvas preview scale × zoom), for dragging the device. */
   displayScale: number;
+  /** Whether the device can be dragged. Off on phones outside the Device tab, where a swipe changes the screen. */
+  canDrag: boolean;
   /** Largest allowed device offset in either direction. */
   maxOffset: number;
 }
@@ -73,7 +75,8 @@ export const ScreenArtwork = ({ screen, device, className, style, editing, idPre
   const justDragged = React.useRef(false);
 
   // Drag the device to move it; a click without movement still reaches the upload placeholder.
-  const dragHandlers = editing ? {
+  const canDrag = !!editing?.canDrag;
+  const dragHandlers = editing && canDrag ? {
     onPointerDown: (e: React.PointerEvent) => {
       if (e.button !== 0) return;
       drag.current = { x: e.clientX, y: e.clientY, offsetX: screen.offsetX, offsetY: screen.offsetY, moved: false };
@@ -220,7 +223,7 @@ export const ScreenArtwork = ({ screen, device, className, style, editing, idPre
       {/* The box occupies the device's scaled size in the layout; the inner layer applies the transform. */}
       <div
         {...dragHandlers}
-        className={editing ? 'device-drag' : undefined}
+        className={canDrag ? 'device-drag' : undefined}
         style={{
           position: 'relative',
           // The device is fitted to the canvas (fittedDeviceScale) unless it's placed at the edge away
@@ -229,8 +232,8 @@ export const ScreenArtwork = ({ screen, device, className, style, editing, idPre
           // same way (see mcp/src/render.ts).
           flexShrink: 1,
           minHeight: 0,
-          cursor: editing ? (dragging ? 'grabbing' : 'grab') : undefined,
-          touchAction: editing ? 'none' : undefined,
+          cursor: canDrag ? (dragging ? 'grabbing' : 'grab') : undefined,
+          touchAction: canDrag ? 'none' : undefined,
           width: bezel.width * actualScale,
           height: bezel.height * actualScale,
           marginTop: position === 'bottom' || position === 'center' ? 'auto' : undefined,
@@ -260,7 +263,7 @@ export const ScreenArtwork = ({ screen, device, className, style, editing, idPre
 
       {/* Centre guide while dragging, when the device has snapped to the middle. */}
       {dragging && screen.offsetX === 0 && (
-        <div style={{ position: 'absolute', top: 0, bottom: 0, left: '50%', width: 6, marginLeft: -3, background: '#5e5ce6', opacity: 0.85, pointerEvents: 'none' }} />
+        <div style={{ position: 'absolute', top: 0, bottom: 0, left: '50%', width: 6, marginLeft: -3, background: '#9fd8ec', pointerEvents: 'none' }} />
       )}
     </div>
   );
