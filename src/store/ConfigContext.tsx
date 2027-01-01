@@ -106,8 +106,6 @@ export interface AppContextType {
   setProcessingMessage: (val: string) => void;
   mobileTab: MobileTab;
   setMobileTab: (tab: MobileTab) => void;
-  showTutorial: boolean;
-  setShowTutorial: (val: boolean) => void;
   showWhatsNew: boolean;
   setShowWhatsNew: (val: boolean) => void;
   /** Copies background, text style, frame and placement from one screen to every screen. Returns how many changed. */
@@ -200,9 +198,6 @@ export const ConfigProvider = ({ children }: { children: ReactNode }) => {
   const [mobileTab, setMobileTab] = useState<MobileTab>('editor');
   const [mobileSheetHeight, setMobileSheetHeight] = useState<number>(50);
   const [appError, setAppError] = useState<string | null>(null);
-  const [showTutorial, setShowTutorial] = useState<boolean>(() => {
-    return localStorage.getItem('tutorialCompleted') !== 'true';
-  });
 
   useEffect(() => {
     document.documentElement.classList.remove('light-mode', 'dark-mode');
@@ -304,9 +299,16 @@ export const ConfigProvider = ({ children }: { children: ReactNode }) => {
     setSelectedScreenId(null);
   };
 
-  // Returning users see "What's New" once per release; first-time users get the tutorial instead.
-  const [showWhatsNew, setShowWhatsNewState] = useState<boolean>(() =>
-    localStorage.getItem('tutorialCompleted') === 'true' && localStorage.getItem('lastSeenVersion') !== CURRENT_VERSION);
+  // Returning users see "What's New" once per release; on a first visit there is nothing new yet.
+  // ('tutorialCompleted' marks visitors from before 1.14, who may not have a lastSeenVersion.)
+  const [showWhatsNew, setShowWhatsNewState] = useState<boolean>(() => {
+    const lastSeen = localStorage.getItem('lastSeenVersion');
+    if (lastSeen === null && localStorage.getItem('tutorialCompleted') !== 'true') {
+      localStorage.setItem('lastSeenVersion', CURRENT_VERSION);
+      return false;
+    }
+    return lastSeen !== CURRENT_VERSION;
+  });
   const setShowWhatsNew = (val: boolean) => {
     setShowWhatsNewState(val);
     if (!val) localStorage.setItem('lastSeenVersion', CURRENT_VERSION);
@@ -323,13 +325,6 @@ export const ConfigProvider = ({ children }: { children: ReactNode }) => {
       return [key, set.map(s => s.id === sourceId ? s : { ...s, ...style, ...(sameDevice ? pickLayout(source) : {}) })];
     })));
     return changed;
-  };
-
-  const handleSetShowTutorial = (val: boolean) => {
-    setShowTutorial(val);
-    if (!val) {
-      localStorage.setItem('tutorialCompleted', 'true');
-    }
   };
 
   const t = (key: string, params?: Record<string, string>): string => {
@@ -359,7 +354,6 @@ export const ConfigProvider = ({ children }: { children: ReactNode }) => {
       isProcessing, setIsProcessing,
       processingMessage, setProcessingMessage,
       mobileTab, setMobileTab,
-      showTutorial, setShowTutorial: handleSetShowTutorial,
       showWhatsNew, setShowWhatsNew,
       applyStyleToAll,
       uiLanguage,

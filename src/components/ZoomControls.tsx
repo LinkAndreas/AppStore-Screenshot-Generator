@@ -1,8 +1,9 @@
 import { useConfig } from '../store/ConfigContext';
+import { SCREEN_DIMENSIONS } from '../constants';
 import { ZoomIn, ZoomOut, Maximize } from 'lucide-react';
 
 export const ZoomControls = () => {
-  const { canvasZoom, setCanvasZoom } = useConfig();
+  const { canvasZoom, setCanvasZoom, activeDeviceType } = useConfig();
 
   const handleZoomOut = () => {
     setCanvasZoom(prev => Math.max(0.1, Math.round((prev - 0.1) * 10) / 10));
@@ -14,13 +15,10 @@ export const ZoomControls = () => {
 
   const handleFill = () => {
     const canvasArea = document.querySelector('.canvas-area');
-    if (canvasArea) {
-      // Available height minus 80px top/bottom padding
-      const availableHeight = canvasArea.clientHeight - 160; 
-      // Approximate physical height of the screen element including text headers/pads
-      const zoom = Math.min(2.0, Math.max(0.15, availableHeight / 860));
-      setCanvasZoom(zoom);
-    }
+    if (!canvasArea) return;
+    // The artwork is a quarter of its pixel size at 100%; keep room for the padding and the caption.
+    const artworkHeight = SCREEN_DIMENSIONS[activeDeviceType].height * 0.25;
+    setCanvasZoom(Math.min(2.0, Math.max(0.15, (canvasArea.clientHeight - 130) / artworkHeight)));
   };
 
   return (
@@ -29,7 +27,7 @@ export const ZoomControls = () => {
         <Maximize size={14} />
       </button>
 
-      <div style={{ width: '1px', height: '16px', background: 'var(--panel-border)', margin: '0 4px' }} />
+      <div className="zoom-divider" />
 
       <button onClick={handleZoomOut} title="Zoom Out">
         <ZoomOut size={16} />

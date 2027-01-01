@@ -11,7 +11,7 @@ import { loadImage, MAX_IMAGE_BYTES, toImage, type InputPolicy, type LoadedImage
 import { renderScreen } from './render';
 import { brandSchema, designOptions, outputFolder, resolveScreen, screenSchema } from './spec';
 
-const VERSION = '1.13.0';
+const VERSION = '1.14.0';
 const MAX_SCREENS_PER_CALL = 40;
 const MAX_PREVIEWS = 6;
 const FILE_TTL_MS = 60 * 60 * 1000;
@@ -294,7 +294,7 @@ const startHttp = (port: number, prefix: string, publicUrl?: string) => {
           return;
         }
         if (req.method === 'GET' && (req.headers.accept ?? '').includes('text/html')) {
-          res.writeHead(302, { location: 'https://github.com/LinkAndreas/AppStore-Screenshot-Generator#-mcp-server-for-ai-agents' });
+          res.writeHead(302, { location: 'https://github.com/LinkAndreas/Storyframe#for-ai-agents-mcp' });
           return void res.end();
         }
         return json(res, 405, { jsonrpc: '2.0', error: { code: -32000, message: 'Method not allowed: this MCP endpoint is stateless, use POST.' }, id: null });

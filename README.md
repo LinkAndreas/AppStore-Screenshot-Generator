@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://screenshots.linkandreas.de/">
+  <a href="https://storyframe.linkandreas.de/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/readme/hero-dark.png">
       <img src="docs/readme/hero-light.png" alt="Storyframe: your app's story, frame by frame. App Store screenshots for iPhone, iPad, Mac and Apple Watch." width="100%">
@@ -8,52 +8,63 @@
 </p>
 
 <p align="center">
-  <a href="https://screenshots.linkandreas.de/"><img src="https://img.shields.io/badge/Open_Storyframe-5856D6?style=for-the-badge" alt="Open Storyframe"></a>
-  <a href="#-for-ai-agents-mcp"><img src="https://img.shields.io/badge/MCP-ready-5856D6?style=for-the-badge" alt="MCP ready"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.13.0-1d1d1f?style=for-the-badge" alt="Version 1.13.0"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1d1d1f?style=for-the-badge" alt="MIT license"></a>
+  <a href="https://storyframe.linkandreas.de/"><img src="https://img.shields.io/badge/Open_Storyframe-16191B?style=for-the-badge" alt="Open Storyframe"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/github/package-json/v/LinkAndreas/Storyframe?style=for-the-badge&label=version&labelColor=5F676C&color=5F676C" alt="Version"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-5F676C?style=for-the-badge" alt="MIT license"></a>
 </p>
 
+**Storyframe** turns your raw app screenshots into App Store screenshots: pick a layout, a
+background and an official Apple device frame, write your headlines, and export every device and
+language at the size App Store Connect expects. It is free, runs in your browser and needs no
+sign-up. The editor never uploads your screenshots.
+
+[Open the app](https://storyframe.linkandreas.de/) or read on:
+[How it works](#how-it-works), [Features](#features), [Devices](#devices-and-sizes),
+[AI agents](#for-ai-agents-mcp), [Run it yourself](#run-it-yourself), [What's new](CHANGELOG.md)
+
+## How it works
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/editor-dark.png">
+  <img src="docs/readme/editor-light.png" alt="The editor with three iPhone screens on the canvas, devices and languages on the left and the text settings on the right" width="100%">
+</picture>
+
+1. **Add screenshots** of your app for iPhone, iPhone Duo, iPad, Mac or Apple Watch.
+2. **Style each screen:** choose a layout, a background and a frame, and write a headline. Add
+   languages to localize.
+3. **Export** every device and language as one ZIP, sorted into folders.
+
+### On your phone
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/phone-dark.png">
+  <img src="docs/readme/phone-light.png" alt="Storyframe on a phone: one whole screen on the canvas, and the same project with the device settings open below it" width="560">
+</picture>
+
+Swipe from screen to screen, and change text, background and device in a sheet while the whole
+screenshot stays in view. Export is always in the top bar.
+
+## Features
+
+- **Layouts:** Classic, Big & Bold, Floating, Text Below and Tilted, shown as live previews of your
+  own screen. The device keeps clear of your text.
+- **Apple device frames:** iPhone 18 and 17 Pro Max, iPhone Duo, iPad Pro M5 and M4, MacBook Pro and
+  Air, Apple Watch Ultra 3 and Series 11, each measured to fit to the pixel.
+- **Backgrounds:** 52 gradients, 28 solid colors, or your own. The text switches between black and
+  white to stay readable.
+- **Typography:** eight typefaces, sizes S to XL, alignment and colors for headline and subtitle.
+- **Placement:** drag the device on the canvas, nudge it with the arrow keys, snap it to the center,
+  tilt and scale it.
+- **Languages:** a set of screens per language, including Japanese, Chinese, Korean and Russian. The
+  editor itself speaks English, German, French, Spanish, Italian, Portuguese (Brazil), Dutch,
+  Japanese, Korean, Chinese (Simplified) and Russian.
+- **AI agents:** an MCP server lets Claude, Cursor and other agents create complete sets for you.
+- **Light and dark mode.**
+
+## Devices and sizes
+
 <p align="center">
-  <a href="https://screenshots.linkandreas.de/"><b>Open the app</b></a> ·
-  <a href="#-features">Features</a> ·
-  <a href="#-every-app-store-slot">Devices</a> ·
-  <a href="#-for-ai-agents-mcp">AI agents</a> ·
-  <a href="#-run-it-yourself">Run it yourself</a> ·
-  <a href="CHANGELOG.md">What's new</a>
-</p>
-
-<br>
-
-App Store screenshots tell your app's story, one frame at a time. **Storyframe** turns your raw app
-screenshots into that story: pick a layout, a background and an official Apple device frame, write
-your headlines, and export pixel-perfect screenshots for every device and language, ready for App
-Store Connect. Free, in your browser, no sign-up. Your screenshots never leave your machine.
-
-## ✨ How it works
-
-| 1. Add screenshots | 2. Style each screen | 3. Export |
-| --- | --- | --- |
-| Drop in your app's screenshots for iPhone, iPhone Duo, iPad, Mac or Apple Watch. | Pick a layout, a background and a frame, and write a headline. Add languages to localize. | Download every device and language as one ZIP, sorted the way App Store Connect expects. |
-
-## 🎯 Features
-
-| Feature | What you get |
-| --- | --- |
-| 📐 **Layouts that work** | Classic, Big & Bold, Floating, Text Below and Tilted, shown as live previews of your screen, with devices kept clear of your text. |
-| 📱 **Official Apple frames** | iPhone 18 & 17 Pro Max, iPhone Duo, iPad Pro M5 & M4, MacBook Pro & Air, Apple Watch Ultra 3 & Series 11, fitted pixel-perfectly. |
-| 🎨 **Backgrounds** | 52 gradients made for App Store screenshots, 28 solid colors, or your own, with text that stays readable automatically. |
-| 🔤 **Typography** | Eight typefaces, sizes S to XL, alignment and colors for headline and subtitle. |
-| 🌍 **Every language** | A set of screens per language; non-Latin scripts like Japanese, Chinese, Korean and Russian render correctly. The editor itself speaks English, German, French, Spanish, Italian, Portuguese (Brazil), Dutch, Japanese, Korean, Chinese (Simplified) and Russian. |
-| ✋ **Precise control** | Drag the device on the canvas, nudge it with the arrow keys, snap to center, tilt and scale. |
-| ⚡ **One-click export** | All devices and languages at App Store resolution in one ZIP. |
-| 🤖 **AI agents** | An MCP server lets Claude, Cursor and other agents create complete, branded sets for you. |
-| 🌓 **Native feel** | A clean, Mac-like editor in light and dark mode that works on phones too. |
-
-## 📱 Every App Store slot
-
-<p align="center">
-  <img src="docs/readme/devices.png" alt="The same app framed for iPhone, iPad, Mac and Apple Watch" width="100%">
+  <img src="docs/readme/devices.png" alt="An example garden app framed for iPhone, iPad, Mac and Apple Watch" width="100%">
 </p>
 
 | Slot | Export size | Frames | Folder in the ZIP |
@@ -69,7 +80,7 @@ Store Connect. Free, in your browser, no sign-up. Your screenshots never leave y
 Upload screenshots at the App Store size. Other accepted sizes (for example Mac 1440 × 900) and the
 same aspect ratio are scaled automatically. Exports are organized as `<folder>/<language>/screen_<n>.png`.
 
-## 🤖 For AI agents (MCP)
+## For AI agents (MCP)
 
 Storyframe includes a [Model Context Protocol](https://modelcontextprotocol.io) server that renders
 the same screenshots as the editor (same frames, layouts and typefaces) without a browser, so an
@@ -82,12 +93,12 @@ agent can turn your app's raw screenshots into a complete, branded set.
 
 ```bash
 # Claude Code
-claude mcp add --transport http storyframe https://screenshots.linkandreas.de/mcp
+claude mcp add --transport http storyframe https://storyframe.linkandreas.de/mcp
 ```
 
 - **Claude (web and desktop):** *Settings → Connectors → Add custom connector* with
-  `https://screenshots.linkandreas.de/mcp`.
-- **Cursor:** add `{"mcpServers": {"storyframe": {"url": "https://screenshots.linkandreas.de/mcp"}}}`
+  `https://storyframe.linkandreas.de/mcp`.
+- **Cursor:** add `{"mcpServers": {"storyframe": {"url": "https://storyframe.linkandreas.de/mcp"}}}`
   to `.cursor/mcp.json`.
 
 The hosted server can't read files on your machine: pass screenshots as https URLs, or upload them
@@ -95,7 +106,7 @@ first and use the returned reference. Results come back as download links (each 
 that expire after an hour.
 
 ```bash
-curl -s --data-binary @screen.png https://screenshots.linkandreas.de/mcp/uploads
+curl -s --data-binary @screen.png https://storyframe.linkandreas.de/mcp/uploads
 # → {"image":"upload:…","width":1320,"height":2868,"expiresAt":"…"}
 ```
 
@@ -120,18 +131,21 @@ The `app_store_screenshot_set` prompt guides an agent through writing the copy, 
 rendering and reviewing. Japanese, Chinese, Korean and other non-Latin text uses Noto fonts fetched
 on demand.
 
-## 🛠 Run it yourself
+## Run it yourself
 
 Requires [Node.js](https://nodejs.org/) 22 or later.
 
 ```bash
-git clone https://github.com/LinkAndreas/AppStore-Screenshot-Generator.git
-cd AppStore-Screenshot-Generator
+git clone https://github.com/LinkAndreas/Storyframe.git
+cd Storyframe
 npm install
 npm run dev
 ```
 
-| Command | |
+To try it on a phone in the same network, run `npm run dev -- --host` and open the address it
+prints. Adding screens needs HTTPS there (Safari allows `crypto.randomUUID` only on secure pages).
+
+| Command | What it does |
 | --- | --- |
 | `npm run dev` | Editor with hot reload |
 | `npm run build` | Type-check and build the editor into `dist/` |
@@ -159,7 +173,12 @@ presets in `src/shared`, so they produce the same images.
 <details>
 <summary><b>Releases and deployment</b></summary>
 
-Release notes live in [CHANGELOG.md](CHANGELOG.md), which also feeds the app's "What's New" sheet.
+Release notes live in [CHANGELOG.md](CHANGELOG.md), which also feeds the app's "What's New" sheet and
+the version history page (translations in `legal/releases.ts`). The version above comes from
+`package.json`.
+
+The Docker images, containers and the folder on the VPS keep the project's first name,
+`appstore-screenshot-generator`.
 
 Every push to `main` runs `.github/workflows/deploy.yml`: GitHub tests the MCP server, builds the
 Docker images and pushes them, tagged with the commit SHA:
@@ -172,7 +191,7 @@ The Hostinger VPS only receives `compose.yaml` in `~/appstore-screenshot-generat
 images and restarts the containers. They publish no ports: they join the shared Docker network
 `web`, where the `cloudflared` container reaches the editor at
 `http://appstore-screenshot-generator:32775` and serves it with HTTPS at
-<https://screenshots.linkandreas.de>.
+<https://storyframe.linkandreas.de>.
 
 Repository secrets: `HOSTINGER_HOST`, `HOSTINGER_USERNAME`, `HOSTINGER_SSH_KEY`.
 
@@ -185,7 +204,7 @@ To run the production image locally:
 
 </details>
 
-## 🙏 Credits
+## Credits
 
 Device frames come from Apple's official
 [product bezels](https://developer.apple.com/design/resources/#product-bezels). All rights to
@@ -204,7 +223,7 @@ these assets belong to Apple; they are used in accordance with Apple's design gu
 App Store, iPhone, iPad, Mac and Apple Watch are trademarks of Apple Inc. Storyframe is not
 affiliated with Apple.
 
-## 📄 License
+## License
 
 [MIT](LICENSE) © 2026 Andreas Link. Contributions are welcome: open an issue or a pull request.
 

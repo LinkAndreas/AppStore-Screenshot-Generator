@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /mcp
 
-Sitemap: https://screenshots.linkandreas.de/sitemap.xml
+Sitemap: https://storyframe.linkandreas.de/sitemap.xml

@@ -3,9 +3,9 @@
   "description": "Storyframe: your app's story, frame by frame. A browser-based screenshot designer for iPhone, iPad, Mac and Apple Watch, with an MCP server for AI agents.",
   "author": "Andreas Link",
   "license": "MIT",
-  "homepage": "https://screenshots.linkandreas.de/",
+  "homepage": "https://storyframe.linkandreas.de/",
   "private": false,
-  "version": "1.13.0",
+  "version": "1.14.0",
   "type": "module",
   "keywords": [
     "app-store",
@@ -29,6 +29,7 @@
     "mcp:start:http": "node mcp/dist/server.js --http"
   },
   "dependencies": {
+    "@fontsource-variable/sofia-sans-semi-condensed": "^6.0.1",
     "@fontsource/dm-sans": "^5.3.0",
     "@fontsource/fraunces": "^5.3.0",
     "@fontsource/instrument-serif": "^5.3.0",

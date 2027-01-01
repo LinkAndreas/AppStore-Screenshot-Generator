@@ -68,36 +68,32 @@ function changelogReleases(): Release[] {
 // ── Page frame ───────────────────────────────────────────────────────────────────────────────────
 
 const brandMark = `<svg width="32" height="32" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <defs><linearGradient id="sf-bg" x1="32" y1="0" x2="32" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#8E8BFF"/><stop offset="1" stop-color="#4A46D8"/></linearGradient></defs>
-        <rect width="64" height="64" rx="14.5" fill="url(#sf-bg)"/>
-        <rect x="7.5" y="19" width="12" height="24" rx="3" fill="#fff" fill-opacity=".5"/>
-        <rect x="44.5" y="19" width="12" height="24" rx="3" fill="#fff" fill-opacity=".5"/>
-        <rect x="22" y="12" width="20" height="38" rx="4.5" fill="#fff"/>
-        <rect x="28.5" y="15.2" width="7" height="2.2" rx="1.1" fill="#5B57E3"/>
-        <rect x="26" y="22" width="12" height="2.6" rx="1.3" fill="#5B57E3" fill-opacity=".9"/>
-        <rect x="27.5" y="27" width="9" height="1.8" rx=".9" fill="#5B57E3" fill-opacity=".45"/>
-        <rect x="26" y="32" width="12" height="13.5" rx="2" fill="#5B57E3" fill-opacity=".22"/>
-        <circle cx="27" cy="56" r="1.6" fill="#fff" fill-opacity=".5"/><circle cx="32" cy="56" r="1.6" fill="#fff"/><circle cx="37" cy="56" r="1.6" fill="#fff" fill-opacity=".5"/>
+        <rect width="64" height="64" rx="14" fill="#9FD8EC"/>
+        <rect x="7" y="18" width="11" height="28" rx="2" fill="#fff" fill-opacity=".6"/>
+        <rect x="46" y="18" width="11" height="28" rx="2" fill="#fff" fill-opacity=".6"/>
+        <rect x="21" y="11" width="22" height="42" rx="3" fill="#fff"/>
+        <rect x="25" y="16" width="14" height="3.5" fill="#16191B"/>
+        <rect x="26" y="24" width="12" height="24" rx="2.5" fill="#16191B"/>
       </svg>`;
 
 // Same palette as the editor (src/index.css); the editor's saved theme (localStorage "theme") wins
 // over the system setting.
 const styles = `
     :root {
-      --bg: #f5f5f7; --card: #ffffff; --text: #1d1d1f; --soft: #424245; --muted: #6e6e73;
-      --separator: rgba(60, 60, 67, 0.14); --accent: #5856d6; --accent-glow: rgba(88, 86, 214, 0.18);
+      --bg: #f4f5f5; --card: #ffffff; --text: #16191b; --soft: #3d4449; --muted: #5f676c;
+      --separator: #d3d8da; --accent: #0b6a94; --action: #16191b; --action-ink: #ffffff; --tint: #e6e9ea;
       color-scheme: light;
     }
     @media (prefers-color-scheme: dark) {
       :root:not(.light-mode) {
-        --bg: #1c1c1e; --card: #2c2c2e; --text: #f5f5f7; --soft: #d1d1d6; --muted: #98989d;
-        --separator: rgba(84, 84, 88, 0.6); --accent: #8583ff; --accent-glow: rgba(110, 108, 240, 0.3);
+        --bg: #1c1f21; --card: #24282b; --text: #eef1f2; --soft: #ccd2d5; --muted: #9ca5aa;
+        --separator: #343a3e; --accent: #9fd8ec; --action: #eef1f2; --action-ink: #16191b; --tint: #2c3134;
         color-scheme: dark;
       }
     }
     :root.dark-mode {
-      --bg: #1c1c1e; --card: #2c2c2e; --text: #f5f5f7; --soft: #d1d1d6; --muted: #98989d;
-      --separator: rgba(84, 84, 88, 0.6); --accent: #8583ff; --accent-glow: rgba(110, 108, 240, 0.3);
+      --bg: #1c1f21; --card: #24282b; --text: #eef1f2; --soft: #ccd2d5; --muted: #9ca5aa;
+      --separator: #343a3e; --accent: #9fd8ec; --action: #eef1f2; --action-ink: #16191b; --tint: #2c3134;
       color-scheme: dark;
     }
     *, *::before, *::after { box-sizing: border-box; }
@@ -109,13 +105,13 @@ const styles = `
     }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    :focus-visible { outline: 3px solid var(--accent-glow); outline-offset: 2px; border-radius: 4px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
     .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
     .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 0; }
     .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); font-weight: 600; font-size: 17px; letter-spacing: -0.01em; }
     .brand:hover { text-decoration: none; }
-    .open-app { flex-shrink: 0; font-size: 13px; font-weight: 500; padding: 6px 14px; border-radius: 999px; background: var(--accent); color: #fff; white-space: nowrap; }
-    .open-app:hover { text-decoration: none; filter: brightness(1.08); }
+    .open-app { flex-shrink: 0; display: inline-flex; align-items: center; min-height: 40px; font-size: 15px; font-weight: 600; padding: 0 16px; border-radius: 6px; background: var(--action); color: var(--action-ink); white-space: nowrap; }
+    .open-app:hover { text-decoration: none; }
     header.page-head { padding: 28px 0 24px; }
     h1 { margin: 0 0 8px; hyphens: auto; -webkit-hyphens: auto; font-size: clamp(28px, 5vw, 40px); line-height: 1.15; letter-spacing: -0.02em; font-weight: 700; }
     .meta { margin: 0; color: var(--muted); font-size: 14px; }
@@ -123,12 +119,12 @@ const styles = `
     .layout { display: grid; gap: 24px; padding-bottom: 48px; }
     @media (min-width: 860px) { .layout { grid-template-columns: 220px minmax(0, 1fr); align-items: start; } .toc { position: sticky; top: 24px; } }
     @media (max-width: 859px) { .page-versions .toc { display: none; } }
-    .toc h2 { margin: 0 0 8px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .toc h2 { margin: 0 0 8px; font-size: 15px; font-weight: 700; }
     .toc ol { margin: 0; padding: 0; list-style: none; font-size: 14px; }
     .toc li { margin: 0 0 6px; }
     .toc a { color: var(--soft); }
     .toc a:hover { color: var(--accent); }
-    .card { background: var(--card); border-radius: 14px; padding: 8px 24px 24px; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 1px 1px rgba(0,0,0,.04); }
+    .card { background: var(--card); border-radius: 6px; padding: 8px clamp(16px, 4vw, 24px) 24px; }
     .card h2 { margin: 28px 0 8px; font-size: 19px; line-height: 1.3; letter-spacing: -0.01em; scroll-margin-top: 16px; }
     .card h3 { margin: 20px 0 6px; font-size: 16px; }
     .card p, .card ul { margin: 0 0 12px; color: var(--soft); }
@@ -136,7 +132,7 @@ const styles = `
     .card li { margin: 0 0 6px; }
     .card strong { color: var(--text); }
     .intro { margin-top: 20px !important; }
-    .summary { padding: 14px 16px; border-radius: 10px; background: var(--accent-glow); color: var(--text) !important; }
+    .summary { padding: 14px 16px; border-radius: 10px; background: var(--tint); color: var(--text) !important; }
     .release + .release { border-top: 1px solid var(--separator); }
     .release h2 { margin-bottom: 0; }
     .release .meta { margin-bottom: 10px; }
@@ -193,8 +189,8 @@ function renderDocument(page: Page, lang: Lang, meta: string, body: string) {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>${title} · Storyframe</title>
     <meta name="description" content="${escapeHtml(pageDescription(page, lang))}" />
-    <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#1c1c1e" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f4f5f5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1c1f21" media="(prefers-color-scheme: dark)" />
     <link rel="canonical" href="${site.url}${pagePath(page, lang).slice(1)}" />
     ${alternates}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

@@ -13,6 +13,118 @@ export interface ReleaseText {
 }
 
 export const translations: Record<string, Partial<Record<Exclude<Lang, 'en'>, ReleaseText>>> = {
+  '1.14.0': {
+    de: {
+      summary: 'Ein neues Design und ein Editor, der auf dem Smartphone richtig funktioniert.',
+      notes: [
+        'Auf dem Smartphone siehst du immer einen ganzen Screen und wischst zum nächsten. Er bleibt sichtbar, während du Text, Hintergrund oder Gerät änderst.',
+        'Der Export auf dem Smartphone funktioniert: Vorher war die ZIP-Datei leer. Der Export-Button ist jetzt immer in der oberen Leiste.',
+        'Screens verschiebst und löschst du auf dem Smartphone mit den Buttons unter der Arbeitsfläche. Beim Wischen verrutscht das Gerät nicht mehr.',
+        'Größere Buttons und Felder auf Touchscreens.',
+        'Neues Design mit eigener Schrift und neuem Icon. Die Startseite zeigt die drei Schritte als App-Store-Screenshots und ersetzt die Einführungstour.',
+        'Storyframe ist umgezogen: storyframe.linkandreas.de.',
+      ],
+    },
+    fr: {
+      summary: 'Un nouveau design et un éditeur qui fonctionne vraiment sur téléphone.',
+      notes: [
+        'Sur téléphone, tu vois un écran entier à la fois et tu balaies pour passer au suivant. Il reste visible pendant que tu modifies le texte, l’arrière-plan ou l’appareil.',
+        'L’exportation sur téléphone fonctionne : auparavant, le fichier ZIP était vide. Le bouton d’exportation est désormais toujours dans la barre du haut.',
+        'Sur téléphone, déplace et supprime les écrans avec les boutons situés sous le canevas. Balayer ne déplace plus l’appareil par erreur.',
+        'Des boutons et des champs plus grands sur les écrans tactiles.',
+        'Nouveau design avec sa propre police et une nouvelle icône. La page d’accueil présente les trois étapes sous forme de captures App Store et remplace la visite guidée.',
+        'Storyframe a déménagé : storyframe.linkandreas.de.',
+      ],
+    },
+    es: {
+      summary: 'Un nuevo diseño y un editor que funciona bien en el móvil.',
+      notes: [
+        'En el móvil ves una pantalla completa cada vez y deslizas para pasar a la siguiente. Sigue visible mientras cambias el texto, el fondo o el dispositivo.',
+        'Exportar desde el móvil ya funciona: antes, el archivo ZIP estaba vacío. El botón de exportar está ahora siempre en la barra superior.',
+        'En el móvil, mueve y elimina pantallas con los botones situados bajo el lienzo. Al deslizar ya no se mueve el dispositivo sin querer.',
+        'Botones y campos más grandes en pantallas táctiles.',
+        'Nuevo diseño con tipografía propia y nuevo icono. La página de inicio muestra los tres pasos como capturas del App Store y sustituye al recorrido de bienvenida.',
+        'Storyframe se ha mudado a storyframe.linkandreas.de.',
+      ],
+    },
+    it: {
+      summary: 'Un nuovo design e un editor che funziona davvero sul telefono.',
+      notes: [
+        'Sul telefono vedi una schermata intera alla volta e scorri per passare alla successiva. Resta visibile mentre modifichi testo, sfondo o dispositivo.',
+        'L’esportazione dal telefono funziona: prima il file ZIP era vuoto. Il pulsante di esportazione è ora sempre nella barra in alto.',
+        'Sul telefono sposti ed elimini le schermate con i pulsanti sotto l’area di lavoro. Scorrendo non sposti più il dispositivo per sbaglio.',
+        'Pulsanti e campi più grandi sui touchscreen.',
+        'Nuovo design con un carattere proprio e una nuova icona. La pagina iniziale mostra i tre passaggi come screenshot dell’App Store e sostituisce il tour di benvenuto.',
+        'Storyframe si è trasferito su storyframe.linkandreas.de.',
+      ],
+    },
+    'pt-br': {
+      summary: 'Um novo visual e um editor que funciona de verdade no celular.',
+      notes: [
+        'No celular, você vê uma tela inteira por vez e desliza para a próxima. Ela continua visível enquanto você muda o texto, o fundo ou o dispositivo.',
+        'A exportação no celular funciona: antes, o arquivo ZIP vinha vazio. O botão de exportar agora está sempre na barra superior.',
+        'No celular, mova e exclua telas com os botões abaixo da área de edição. Deslizar não move mais o dispositivo sem querer.',
+        'Botões e campos maiores em telas sensíveis ao toque.',
+        'Novo visual com fonte própria e novo ícone. A página inicial mostra as três etapas como capturas de tela da App Store e substitui o tour de boas-vindas.',
+        'O Storyframe mudou para storyframe.linkandreas.de.',
+      ],
+    },
+    nl: {
+      summary: 'Een nieuw ontwerp en een editor die goed werkt op je telefoon.',
+      notes: [
+        'Op je telefoon zie je steeds één heel scherm en veeg je naar het volgende. Het blijft zichtbaar terwijl je tekst, achtergrond of apparaat aanpast.',
+        'Exporteren op je telefoon werkt: eerder was het ZIP-bestand leeg. De exportknop staat nu altijd in de bovenste balk.',
+        'Op je telefoon verplaats en verwijder je schermen met de knoppen onder het canvas. Vegen verschuift het apparaat niet meer per ongeluk.',
+        'Grotere knoppen en velden op aanraakschermen.',
+        'Nieuw ontwerp met een eigen lettertype en een nieuw icoon. De startpagina toont de drie stappen als App Store-screenshots en vervangt de rondleiding.',
+        'Storyframe is verhuisd naar storyframe.linkandreas.de.',
+      ],
+    },
+    ja: {
+      summary: '新しいデザインになり、エディタがスマートフォンでしっかり使えるようになりました。',
+      notes: [
+        'スマートフォンでは画面が1枚ずつ全体表示され、スワイプで次に移動できます。テキスト、背景、デバイスの変更中も表示されたままです。',
+        'スマートフォンでの書き出しに対応しました。以前は ZIP ファイルが空になっていました。書き出しボタンは常に上部のバーにあります。',
+        'スマートフォンでは、キャンバスの下のボタンで画面の移動と削除ができます。スワイプでデバイスが誤って動くこともなくなりました。',
+        'タッチ画面でボタンと入力欄が大きくなりました。',
+        '専用の書体と新しいアイコンを使った新デザイン。スタートページでは3つの手順を App Store のスクリーンショットとして紹介し、ウェルカムツアーに代わります。',
+        'Storyframe は storyframe.linkandreas.de に移転しました。',
+      ],
+    },
+    ko: {
+      summary: '새로운 디자인과 휴대폰에서 제대로 작동하는 에디터를 만나 보세요.',
+      notes: [
+        '휴대폰에서 화면이 하나씩 전체로 보이고, 밀어서 다음 화면으로 넘어갈 수 있어요. 텍스트, 배경, 기기를 바꾸는 동안에도 계속 보여요.',
+        '휴대폰에서 내보내기가 작동해요. 이전에는 ZIP 파일이 비어 있었어요. 내보내기 버튼은 이제 항상 상단 바에 있어요.',
+        '휴대폰에서 캔버스 아래 버튼으로 화면을 옮기고 삭제할 수 있어요. 화면을 밀 때 기기가 실수로 움직이지 않아요.',
+        '터치스크린에서 버튼과 입력란이 더 커졌어요.',
+        '고유한 서체와 새 아이콘을 적용한 새로운 디자인이에요. 시작 페이지가 세 단계를 App Store 스크린샷으로 보여 주며 환영 투어를 대신해요.',
+        'Storyframe이 storyframe.linkandreas.de로 이전했어요.',
+      ],
+    },
+    zh: {
+      summary: '全新设计，编辑器在手机上也能顺畅使用。',
+      notes: [
+        '在手机上，每次完整显示一个屏幕，滑动即可切换到下一个。修改文字、背景或设备时，它始终可见。',
+        '手机导出现已可用：此前导出的 ZIP 文件是空的。导出按钮现在始终位于顶部栏。',
+        '在手机上，可使用画布下方的按钮移动和删除屏幕。滑动时不会再误移设备。',
+        '触摸屏上的按钮和输入框更大。',
+        '全新设计，采用专属字体和新图标。起始页以 App Store 截图的形式展示三个步骤，取代了欢迎导览。',
+        'Storyframe 已迁移至 storyframe.linkandreas.de。',
+      ],
+    },
+    ru: {
+      summary: 'Новый дизайн и редактор, который полноценно работает на телефоне.',
+      notes: [
+        'На телефоне виден один экран целиком, а к следующему можно перейти смахиванием. Он остаётся на виду, пока ты меняешь текст, фон или устройство.',
+        'Экспорт на телефоне работает: раньше ZIP-файл был пустым. Кнопка экспорта теперь всегда находится в верхней панели.',
+        'На телефоне экраны можно перемещать и удалять кнопками под холстом. При смахивании устройство больше не сдвигается случайно.',
+        'Более крупные кнопки и поля на сенсорных экранах.',
+        'Новый дизайн с собственным шрифтом и новой иконкой. Начальная страница показывает три шага в виде скриншотов App Store и заменяет приветственный тур.',
+        'Storyframe переехал на storyframe.linkandreas.de.',
+      ],
+    },
+  },
   '1.13.0': {
     de: {
       summary: 'Storyframe spricht jetzt elf Sprachen.',
@@ -507,7 +619,7 @@ export const translations: Record<string, Partial<Record<Exclude<Lang, 'en'>, Re
     de: {
       summary: 'KI-Agenten können deine Screenshots jetzt erstellen.',
       notes: [
-        'MCP-Server: Claude, Cursor und andere KI-Agenten können gebrandete Screenshot-Sets erzeugen – gehostet unter screenshots.linkandreas.de/mcp oder lokal ausgeführt.',
+        'MCP-Server: Claude, Cursor und andere KI-Agenten können gebrandete Screenshot-Sets erzeugen – gehostet unter storyframe.linkandreas.de/mcp oder lokal ausgeführt.',
         'Acht Schriften für Überschriften und Beschreibungen zur Auswahl.',
         'Neues Editor-Design und selbst gehostete Schriften.',
       ],
@@ -515,7 +627,7 @@ export const translations: Record<string, Partial<Record<Exclude<Lang, 'en'>, Re
     fr: {
       summary: 'Les agents d’IA peuvent désormais créer tes captures d’écran.',
       notes: [
-        'Serveur MCP, hébergé sur screenshots.linkandreas.de/mcp ou exécuté localement : Claude, Cursor et d’autres agents d’IA peuvent générer des séries de captures d’écran à l’image de ta marque.',
+        'Serveur MCP, hébergé sur storyframe.linkandreas.de/mcp ou exécuté localement : Claude, Cursor et d’autres agents d’IA peuvent générer des séries de captures d’écran à l’image de ta marque.',
         'Choisis parmi huit polices pour les titres et les descriptions.',
         'Nouveau design de l’éditeur et polices auto-hébergées.',
       ],
@@ -523,7 +635,7 @@ export const translations: Record<string, Partial<Record<Exclude<Lang, 'en'>, Re
     es: {
       summary: 'Ahora los agentes de IA pueden crear tus capturas de pantalla.',
       notes: [
-        'Servidor MCP, alojado en screenshots.linkandreas.de/mcp o ejecutado localmente: Claude, Cursor y otros agentes de IA pueden generar series de capturas de pantalla con tu marca.',
+        'Servidor MCP, alojado en storyframe.linkandreas.de/mcp o ejecutado localmente: Claude, Cursor y otros agentes de IA pueden generar series de capturas de pantalla con tu marca.',
         'Elige entre ocho tipografías para títulos y descripciones.',
         'Nuevo diseño del editor y fuentes autoalojadas.',
       ],
@@ -531,7 +643,7 @@ export const translations: Record<string, Partial<Record<Exclude<Lang, 'en'>, Re
     it: {
       summary: 'Ora gli agenti di IA possono creare i tuoi screenshot.',
       notes: [
-        'Server MCP, ospitato su screenshots.linkandreas.de/mcp o eseguito in locale: Claude, Cursor e altri agenti di IA possono generare set di screenshot con il tuo brand.',
+        'Server MCP, ospitato su storyframe.linkandreas.de/mcp o eseguito in locale: Claude, Cursor e altri agenti di IA possono generare set di screenshot con il tuo brand.',
         'Scegli tra otto caratteri tipografici per titoli e descrizioni.',
         'Nuovo design dell’editor e font ospitati sul nostro server.',
       ],
@@ -539,7 +651,7 @@ export const translations: Record<string, Partial<Record<Exclude<Lang, 'en'>, Re
     ja: {
       summary: 'AI エージェントがスクリーンショットを作成できるようになりました。',
       notes: [
-        'MCP サーバー：Claude、Cursor などの AI エージェントが、ブランドに合わせたスクリーンショットセットを生成できます。screenshots.linkandreas.de/mcp でホストされているものを使うほか、ローカルで実行することもできます。',
+        'MCP サーバー：Claude、Cursor などの AI エージェントが、ブランドに合わせたスクリーンショットセットを生成できます。storyframe.linkandreas.de/mcp でホストされているものを使うほか、ローカルで実行することもできます。',
         '見出しと説明文に使える8種類の書体から選べます。',
         'エディタの新デザインと、セルフホストのフォント。',
       ],
@@ -547,7 +659,7 @@ export const translations: Record<string, Partial<Record<Exclude<Lang, 'en'>, Re
     zh: {
       summary: 'AI 智能体现在可以为你制作截图了。',
       notes: [
-        'MCP 服务器：Claude、Cursor 和其他 AI 智能体可以生成带有品牌风格的整套截图，可使用托管在 screenshots.linkandreas.de/mcp 上的版本，也可在本地运行。',
+        'MCP 服务器：Claude、Cursor 和其他 AI 智能体可以生成带有品牌风格的整套截图，可使用托管在 storyframe.linkandreas.de/mcp 上的版本，也可在本地运行。',
         '可为标题和描述从八种字体中选择。',
         '全新的编辑器设计和自托管字体。',
       ],
@@ -555,7 +667,7 @@ export const translations: Record<string, Partial<Record<Exclude<Lang, 'en'>, Re
     'pt-br': {
       summary: 'Agentes de IA agora podem criar suas capturas de tela.',
       notes: [
-        'Servidor MCP: Claude, Cursor e outros agentes de IA podem gerar conjuntos de capturas de tela com a sua marca, hospedados em screenshots.linkandreas.de/mcp ou executados localmente.',
+        'Servidor MCP: Claude, Cursor e outros agentes de IA podem gerar conjuntos de capturas de tela com a sua marca, hospedados em storyframe.linkandreas.de/mcp ou executados localmente.',
         'Escolha entre oito fontes para títulos e descrições.',
         'Novo design do editor e fontes hospedadas no próprio servidor.',
       ],
@@ -563,7 +675,7 @@ export const translations: Record<string, Partial<Record<Exclude<Lang, 'en'>, Re
     nl: {
       summary: 'AI-agents kunnen nu je screenshots maken.',
       notes: [
-        'MCP-server: Claude, Cursor en andere AI-agents kunnen screenshotsets in je eigen huisstijl genereren, gehost op screenshots.linkandreas.de/mcp of lokaal uitgevoerd.',
+        'MCP-server: Claude, Cursor en andere AI-agents kunnen screenshotsets in je eigen huisstijl genereren, gehost op storyframe.linkandreas.de/mcp of lokaal uitgevoerd.',
         'Kies uit acht lettertypen voor koppen en beschrijvingen.',
         'Nieuw editorontwerp en zelf gehoste lettertypen.',
       ],
@@ -571,7 +683,7 @@ export const translations: Record<string, Partial<Record<Exclude<Lang, 'en'>, Re
     ko: {
       summary: '이제 AI 에이전트가 스크린샷을 만들어 줄 수 있어요.',
       notes: [
-        'MCP 서버: Claude, Cursor 등 AI 에이전트가 브랜드에 맞춘 스크린샷 세트를 렌더링할 수 있어요. screenshots.linkandreas.de/mcp에서 호스팅되는 서버를 쓰거나 로컬에서 실행할 수 있어요.',
+        'MCP 서버: Claude, Cursor 등 AI 에이전트가 브랜드에 맞춘 스크린샷 세트를 렌더링할 수 있어요. storyframe.linkandreas.de/mcp에서 호스팅되는 서버를 쓰거나 로컬에서 실행할 수 있어요.',
         '헤드라인과 설명에 쓸 서체 8가지 중에서 고를 수 있어요.',
         '새로운 편집기 디자인과 자체 호스팅 서체.',
       ],
@@ -579,37 +691,37 @@ export const translations: Record<string, Partial<Record<Exclude<Lang, 'en'>, Re
     ru: {
       summary: 'Теперь ИИ-агенты могут создавать твои скриншоты.',
       notes: [
-        'MCP-сервер: Claude, Cursor и другие ИИ-агенты могут создавать фирменные наборы скриншотов — на сервере screenshots.linkandreas.de/mcp или локально.',
+        'MCP-сервер: Claude, Cursor и другие ИИ-агенты могут создавать фирменные наборы скриншотов — на сервере storyframe.linkandreas.de/mcp или локально.',
         'Восемь шрифтов на выбор для заголовков и описаний.',
         'Новый дизайн редактора и шрифты на собственном сервере.',
       ],
     },
   },
   '1.8.0': {
-    de: { notes: ['Die App läuft jetzt auf einem eigenen Server unter screenshots.linkandreas.de.'] },
-    fr: { notes: ['L’app fonctionne désormais sur son propre serveur, à l’adresse screenshots.linkandreas.de.'] },
-    es: { notes: ['La app ahora funciona en su propio servidor en screenshots.linkandreas.de.'] },
-    it: { notes: ['L’app ora gira su un proprio server all’indirizzo screenshots.linkandreas.de.'] },
-    ja: { notes: ['アプリが専用サーバー（screenshots.linkandreas.de）で動作するようになりました。'] },
-    zh: { notes: ['应用现在运行在位于 screenshots.linkandreas.de 的独立服务器上。'] },
+    de: { notes: ['Die App läuft jetzt auf einem eigenen Server unter storyframe.linkandreas.de.'] },
+    fr: { notes: ['L’app fonctionne désormais sur son propre serveur, à l’adresse storyframe.linkandreas.de.'] },
+    es: { notes: ['La app ahora funciona en su propio servidor en storyframe.linkandreas.de.'] },
+    it: { notes: ['L’app ora gira su un proprio server all’indirizzo storyframe.linkandreas.de.'] },
+    ja: { notes: ['アプリが専用サーバー（storyframe.linkandreas.de）で動作するようになりました。'] },
+    zh: { notes: ['应用现在运行在位于 storyframe.linkandreas.de 的独立服务器上。'] },
     'pt-br': {
       notes: [
-        'O app agora funciona em um servidor próprio, em screenshots.linkandreas.de.',
+        'O app agora funciona em um servidor próprio, em storyframe.linkandreas.de.',
       ],
     },
     nl: {
       notes: [
-        'De app draait nu op een eigen server op screenshots.linkandreas.de.',
+        'De app draait nu op een eigen server op storyframe.linkandreas.de.',
       ],
     },
     ko: {
       notes: [
-        '이제 앱이 screenshots.linkandreas.de의 자체 서버에서 실행돼요.',
+        '이제 앱이 storyframe.linkandreas.de의 자체 서버에서 실행돼요.',
       ],
     },
     ru: {
       notes: [
-        'Приложение теперь работает на собственном сервере по адресу screenshots.linkandreas.de.',
+        'Приложение теперь работает на собственном сервере по адресу storyframe.linkandreas.de.',
       ],
     },
   },
