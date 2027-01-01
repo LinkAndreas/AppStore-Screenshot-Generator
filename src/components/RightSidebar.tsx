@@ -169,7 +169,8 @@ export const RightSidebar = () => {
             ))}
           </div>
 
-          <div className="sidebar-content">
+          {/* Keyed, so each tab starts at its top. */}
+          <div className="sidebar-content" key={rightSidebarTab}>
             {rightSidebarTab === 'content' && (
               <TextPanel screen={selectedScreen} device={activeDeviceType} update={u => updateScreen(selectedScreen.id, u)} t={t} />
             )}

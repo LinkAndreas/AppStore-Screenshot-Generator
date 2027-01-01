@@ -294,7 +294,7 @@ const startHttp = (port: number, prefix: string, publicUrl?: string) => {
           return;
         }
         if (req.method === 'GET' && (req.headers.accept ?? '').includes('text/html')) {
-          res.writeHead(302, { location: 'https://github.com/LinkAndreas/Storyframe#-mcp-server-for-ai-agents' });
+          res.writeHead(302, { location: 'https://github.com/LinkAndreas/Storyframe#for-ai-agents-mcp' });
           return void res.end();
         }
         return json(res, 405, { jsonrpc: '2.0', error: { code: -32000, message: 'Method not allowed: this MCP endpoint is stateless, use POST.' }, id: null });
