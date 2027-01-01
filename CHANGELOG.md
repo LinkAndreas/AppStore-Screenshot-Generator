@@ -4,7 +4,7 @@ All notable changes to Storyframe (formerly the App Store Screenshot Generator).
 generated from this file, so keep the format: `## [version] - YYYY-MM-DD`, an optional one-line
 summary, then `- ` bullets.
 
-## [Unreleased]
+## [1.14.0] - 2027-01-01
 
 A new look, and an editor that works properly on phones.
 

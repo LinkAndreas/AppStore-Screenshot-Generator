@@ -13,6 +13,118 @@ export interface ReleaseText {
 }
 
 export const translations: Record<string, Partial<Record<Exclude<Lang, 'en'>, ReleaseText>>> = {
+  '1.14.0': {
+    de: {
+      summary: 'Ein neues Design und ein Editor, der auf dem Smartphone richtig funktioniert.',
+      notes: [
+        'Auf dem Smartphone siehst du immer einen ganzen Screen und wischst zum nächsten. Er bleibt sichtbar, während du Text, Hintergrund oder Gerät änderst.',
+        'Der Export auf dem Smartphone funktioniert: Vorher war die ZIP-Datei leer. Der Export-Button ist jetzt immer in der oberen Leiste.',
+        'Screens verschiebst und löschst du auf dem Smartphone mit den Buttons unter der Arbeitsfläche. Beim Wischen verrutscht das Gerät nicht mehr.',
+        'Größere Buttons und Felder auf Touchscreens.',
+        'Neues Design mit eigener Schrift und neuem Icon. Die Startseite zeigt die drei Schritte als App-Store-Screenshots und ersetzt die Einführungstour.',
+        'Storyframe ist umgezogen: storyframe.linkandreas.de.',
+      ],
+    },
+    fr: {
+      summary: 'Un nouveau design et un éditeur qui fonctionne vraiment sur téléphone.',
+      notes: [
+        'Sur téléphone, tu vois un écran entier à la fois et tu balaies pour passer au suivant. Il reste visible pendant que tu modifies le texte, l’arrière-plan ou l’appareil.',
+        'L’exportation sur téléphone fonctionne : auparavant, le fichier ZIP était vide. Le bouton d’exportation est désormais toujours dans la barre du haut.',
+        'Sur téléphone, déplace et supprime les écrans avec les boutons situés sous le canevas. Balayer ne déplace plus l’appareil par erreur.',
+        'Des boutons et des champs plus grands sur les écrans tactiles.',
+        'Nouveau design avec sa propre police et une nouvelle icône. La page d’accueil présente les trois étapes sous forme de captures App Store et remplace la visite guidée.',
+        'Storyframe a déménagé : storyframe.linkandreas.de.',
+      ],
+    },
+    es: {
+      summary: 'Un nuevo diseño y un editor que funciona bien en el móvil.',
+      notes: [
+        'En el móvil ves una pantalla completa cada vez y deslizas para pasar a la siguiente. Sigue visible mientras cambias el texto, el fondo o el dispositivo.',
+        'Exportar desde el móvil ya funciona: antes, el archivo ZIP estaba vacío. El botón de exportar está ahora siempre en la barra superior.',
+        'En el móvil, mueve y elimina pantallas con los botones situados bajo el lienzo. Al deslizar ya no se mueve el dispositivo sin querer.',
+        'Botones y campos más grandes en pantallas táctiles.',
+        'Nuevo diseño con tipografía propia y nuevo icono. La página de inicio muestra los tres pasos como capturas del App Store y sustituye al recorrido de bienvenida.',
+        'Storyframe se ha mudado a storyframe.linkandreas.de.',
+      ],
+    },
+    it: {
+      summary: 'Un nuovo design e un editor che funziona davvero sul telefono.',
+      notes: [
+        'Sul telefono vedi una schermata intera alla volta e scorri per passare alla successiva. Resta visibile mentre modifichi testo, sfondo o dispositivo.',
+        'L’esportazione dal telefono funziona: prima il file ZIP era vuoto. Il pulsante di esportazione è ora sempre nella barra in alto.',
+        'Sul telefono sposti ed elimini le schermate con i pulsanti sotto l’area di lavoro. Scorrendo non sposti più il dispositivo per sbaglio.',
+        'Pulsanti e campi più grandi sui touchscreen.',
+        'Nuovo design con un carattere proprio e una nuova icona. La pagina iniziale mostra i tre passaggi come screenshot dell’App Store e sostituisce il tour di benvenuto.',
+        'Storyframe si è trasferito su storyframe.linkandreas.de.',
+      ],
+    },
+    'pt-br': {
+      summary: 'Um novo visual e um editor que funciona de verdade no celular.',
+      notes: [
+        'No celular, você vê uma tela inteira por vez e desliza para a próxima. Ela continua visível enquanto você muda o texto, o fundo ou o dispositivo.',
+        'A exportação no celular funciona: antes, o arquivo ZIP vinha vazio. O botão de exportar agora está sempre na barra superior.',
+        'No celular, mova e exclua telas com os botões abaixo da área de edição. Deslizar não move mais o dispositivo sem querer.',
+        'Botões e campos maiores em telas sensíveis ao toque.',
+        'Novo visual com fonte própria e novo ícone. A página inicial mostra as três etapas como capturas de tela da App Store e substitui o tour de boas-vindas.',
+        'O Storyframe mudou para storyframe.linkandreas.de.',
+      ],
+    },
+    nl: {
+      summary: 'Een nieuw ontwerp en een editor die goed werkt op je telefoon.',
+      notes: [
+        'Op je telefoon zie je steeds één heel scherm en veeg je naar het volgende. Het blijft zichtbaar terwijl je tekst, achtergrond of apparaat aanpast.',
+        'Exporteren op je telefoon werkt: eerder was het ZIP-bestand leeg. De exportknop staat nu altijd in de bovenste balk.',
+        'Op je telefoon verplaats en verwijder je schermen met de knoppen onder het canvas. Vegen verschuift het apparaat niet meer per ongeluk.',
+        'Grotere knoppen en velden op aanraakschermen.',
+        'Nieuw ontwerp met een eigen lettertype en een nieuw icoon. De startpagina toont de drie stappen als App Store-screenshots en vervangt de rondleiding.',
+        'Storyframe is verhuisd naar storyframe.linkandreas.de.',
+      ],
+    },
+    ja: {
+      summary: '新しいデザインになり、エディタがスマートフォンでしっかり使えるようになりました。',
+      notes: [
+        'スマートフォンでは画面が1枚ずつ全体表示され、スワイプで次に移動できます。テキスト、背景、デバイスの変更中も表示されたままです。',
+        'スマートフォンでの書き出しに対応しました。以前は ZIP ファイルが空になっていました。書き出しボタンは常に上部のバーにあります。',
+        'スマートフォンでは、キャンバスの下のボタンで画面の移動と削除ができます。スワイプでデバイスが誤って動くこともなくなりました。',
+        'タッチ画面でボタンと入力欄が大きくなりました。',
+        '専用の書体と新しいアイコンを使った新デザイン。スタートページでは3つの手順を App Store のスクリーンショットとして紹介し、ウェルカムツアーに代わります。',
+        'Storyframe は storyframe.linkandreas.de に移転しました。',
+      ],
+    },
+    ko: {
+      summary: '새로운 디자인과 휴대폰에서 제대로 작동하는 에디터를 만나 보세요.',
+      notes: [
+        '휴대폰에서 화면이 하나씩 전체로 보이고, 밀어서 다음 화면으로 넘어갈 수 있어요. 텍스트, 배경, 기기를 바꾸는 동안에도 계속 보여요.',
+        '휴대폰에서 내보내기가 작동해요. 이전에는 ZIP 파일이 비어 있었어요. 내보내기 버튼은 이제 항상 상단 바에 있어요.',
+        '휴대폰에서 캔버스 아래 버튼으로 화면을 옮기고 삭제할 수 있어요. 화면을 밀 때 기기가 실수로 움직이지 않아요.',
+        '터치스크린에서 버튼과 입력란이 더 커졌어요.',
+        '고유한 서체와 새 아이콘을 적용한 새로운 디자인이에요. 시작 페이지가 세 단계를 App Store 스크린샷으로 보여 주며 환영 투어를 대신해요.',
+        'Storyframe이 storyframe.linkandreas.de로 이전했어요.',
+      ],
+    },
+    zh: {
+      summary: '全新设计，编辑器在手机上也能顺畅使用。',
+      notes: [
+        '在手机上，每次完整显示一个屏幕，滑动即可切换到下一个。修改文字、背景或设备时，它始终可见。',
+        '手机导出现已可用：此前导出的 ZIP 文件是空的。导出按钮现在始终位于顶部栏。',
+        '在手机上，可使用画布下方的按钮移动和删除屏幕。滑动时不会再误移设备。',
+        '触摸屏上的按钮和输入框更大。',
+        '全新设计，采用专属字体和新图标。起始页以 App Store 截图的形式展示三个步骤，取代了欢迎导览。',
+        'Storyframe 已迁移至 storyframe.linkandreas.de。',
+      ],
+    },
+    ru: {
+      summary: 'Новый дизайн и редактор, который полноценно работает на телефоне.',
+      notes: [
+        'На телефоне виден один экран целиком, а к следующему можно перейти смахиванием. Он остаётся на виду, пока ты меняешь текст, фон или устройство.',
+        'Экспорт на телефоне работает: раньше ZIP-файл был пустым. Кнопка экспорта теперь всегда находится в верхней панели.',
+        'На телефоне экраны можно перемещать и удалять кнопками под холстом. При смахивании устройство больше не сдвигается случайно.',
+        'Более крупные кнопки и поля на сенсорных экранах.',
+        'Новый дизайн с собственным шрифтом и новой иконкой. Начальная страница показывает три шага в виде скриншотов App Store и заменяет приветственный тур.',
+        'Storyframe переехал на storyframe.linkandreas.de.',
+      ],
+    },
+  },
   '1.13.0': {
     de: {
       summary: 'Storyframe spricht jetzt elf Sprachen.',
