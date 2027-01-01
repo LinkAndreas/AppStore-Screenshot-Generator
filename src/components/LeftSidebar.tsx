@@ -146,7 +146,7 @@ export const LeftSidebar = () => {
               {t(`legal.${page}`)}
             </a>
           ))}
-          <a href="https://github.com/LinkAndreas/AppStore-Screenshot-Generator" target="_blank" rel="noopener">
+          <a href="https://github.com/LinkAndreas/Storyframe" target="_blank" rel="noopener">
             {t('legal.source')}
           </a>
         </nav>

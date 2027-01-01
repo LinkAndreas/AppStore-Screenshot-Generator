@@ -125,8 +125,8 @@ on demand.
 Requires [Node.js](https://nodejs.org/) 22 or later.
 
 ```bash
-git clone https://github.com/LinkAndreas/AppStore-Screenshot-Generator.git
-cd AppStore-Screenshot-Generator
+git clone https://github.com/LinkAndreas/Storyframe.git
+cd Storyframe
 npm install
 npm run dev
 ```
