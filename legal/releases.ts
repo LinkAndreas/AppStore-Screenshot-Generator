@@ -13,6 +13,18 @@ export interface ReleaseText {
 }
 
 export const translations: Record<string, Partial<Record<Exclude<Lang, 'en'>, ReleaseText>>> = {
+  '1.14.1': {
+    de: { notes: ['Eine neue, besser lesbare Schrift im Editor und auf den rechtlichen Seiten.'] },
+    fr: { notes: ['Une nouvelle police plus lisible, dans l’éditeur et sur les pages légales.'] },
+    es: { notes: ['Una nueva tipografía más fácil de leer, en el editor y en las páginas legales.'] },
+    it: { notes: ['Un nuovo carattere più leggibile, nell’editor e nelle pagine legali.'] },
+    'pt-br': { notes: ['Uma nova fonte, mais fácil de ler, no editor e nas páginas legais.'] },
+    nl: { notes: ['Een nieuw, beter leesbaar lettertype in de editor en op de juridische pagina’s.'] },
+    ja: { notes: ['エディタと法的情報のページに、より読みやすい新しい書体を採用しました。'] },
+    ko: { notes: ['에디터와 법적 고지 페이지에 더 읽기 쉬운 새 서체를 적용했어요.'] },
+    zh: { notes: ['编辑器和法律信息页面采用了更易阅读的新字体。'] },
+    ru: { notes: ['Новый шрифт, который легче читать, — в редакторе и на юридических страницах.'] },
+  },
   '1.14.0': {
     de: {
       summary: 'Ein neues Design und ein Editor, der auf dem Smartphone richtig funktioniert.',

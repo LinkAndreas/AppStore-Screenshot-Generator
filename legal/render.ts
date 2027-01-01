@@ -79,6 +79,8 @@ const brandMark = `<svg width="32" height="32" viewBox="0 0 64 64" fill="none" a
 // Same palette as the editor (src/index.css); the editor's saved theme (localStorage "theme") wins
 // over the system setting.
 const styles = `
+    @font-face { font-family: 'Instrument Sans'; src: url(/fonts/instrument-sans.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
+    @font-face { font-family: 'Golos Text'; src: url(/fonts/golos-text-cyrillic.woff2) format('woff2'); font-weight: 400 900; font-display: swap; unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116; }
     :root {
       --bg: #f4f5f5; --card: #ffffff; --text: #16191b; --soft: #3d4449; --muted: #5f676c;
       --separator: #d3d8da; --accent: #0b6a94; --action: #16191b; --action-ink: #ffffff; --tint: #e6e9ea;
@@ -100,7 +102,7 @@ const styles = `
     html { -webkit-text-size-adjust: 100%; }
     body {
       margin: 0; background: var(--bg); color: var(--text);
-      font: 15px/1.6 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif;
+      font: 16px/1.6 'Instrument Sans', 'Golos Text', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif;
       -webkit-font-smoothing: antialiased; overflow-wrap: break-word;
     }
     a { color: var(--accent); text-decoration: none; }
