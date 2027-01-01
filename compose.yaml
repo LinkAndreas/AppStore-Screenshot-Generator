@@ -16,7 +16,7 @@ services:
     image: ghcr.io/linkandreas/appstore-screenshot-mcp:${TAG:-latest}
     container_name: appstore-screenshot-mcp
     environment:
-      PUBLIC_URL: https://screenshots.linkandreas.de/mcp
+      PUBLIC_URL: https://storyframe.linkandreas.de/mcp
     networks:
       - web
     restart: unless-stopped

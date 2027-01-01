@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { X } from 'lucide-react';
-import { BrandMark } from './BrandMark';
 import { useConfig } from '../store/ConfigContext';
 import { RELEASES } from '../releaseNotes';
 
@@ -25,9 +24,8 @@ export const WhatsNew = () => {
         </button>
 
         <div className="whats-new-head">
-          <BrandMark size={56} />
           <h2 id="whats-new-title" className="sheet-title">{t('whatsNew.title')}</h2>
-          <p className="sheet-body muted">{t('whatsNew.version', { version: latest.version })} · {formatDate(latest.date, uiLanguage)}</p>
+          <p className="sheet-body muted">{t('whatsNew.version', { version: latest.version })}, {formatDate(latest.date, uiLanguage)}</p>
         </div>
 
         <div className="whats-new-body">
@@ -41,7 +39,7 @@ export const WhatsNew = () => {
               <section key={r.version} className="whats-new-release">
                 <h3>
                   {t('whatsNew.version', { version: r.version })}
-                  <span className="muted"> · {formatDate(r.date, uiLanguage)}</span>
+                  <span className="muted">, {formatDate(r.date, uiLanguage)}</span>
                 </h3>
                 {r.summary && <p className="whats-new-summary">{r.summary}</p>}
                 <ul className="whats-new-list">

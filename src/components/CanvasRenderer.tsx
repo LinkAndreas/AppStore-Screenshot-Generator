@@ -2,35 +2,43 @@ import React from 'react';
 import { useConfig } from '../store/ConfigContext';
 import type { ScreenConfig } from '../store/ConfigContext';
 import { SCREEN_DIMENSIONS } from '../constants';
-import { acceptedSizesText, checkScreenshot } from '../utils/imageValidation';
-import { DEVICES, offsetLimit } from '../shared/layout';
+import { checkScreenshot } from '../utils/imageValidation';
+import { offsetLimit } from '../shared/layout';
 import { ScreenArtwork } from './ScreenArtwork';
-import { ImagePlus } from 'lucide-react';
-import { BrandMark } from './BrandMark';
+import { EmptyState } from './EmptyState';
+import { useIsMobile } from '../hooks/useIsMobile';
+
+/** The canvas shows the artwork at a quarter of its pixel size at 100% zoom. */
+const PREVIEW_SCALE = 0.25;
 
 interface ScreenCardProps {
   screen: ScreenConfig;
   index: number;
   isSelected: boolean;
+  zoom: number;
+  canDrag: boolean;
   onSelect: () => void;
   onFileSelect: (e: React.ChangeEvent<HTMLInputElement>) => void;
   updateScreen: (id: string, updates: Partial<ScreenConfig>) => void;
 }
 
-/** A screen on the canvas: the full-size artwork shown at 25%, editable in place. */
-const ScreenCard = ({ screen, index, isSelected, onSelect, onFileSelect, updateScreen }: ScreenCardProps) => {
-  const { activeDeviceType, setRightSidebarTab, setExpandedSections, canvasZoom, t } = useConfig();
+/** A screen on the canvas: the full-size artwork scaled down, editable in place. */
+const ScreenCard = ({ screen, index, isSelected, zoom, canDrag, onSelect, onFileSelect, updateScreen }: ScreenCardProps) => {
+  const { activeDeviceType, setRightSidebarTab, setExpandedSections, t } = useConfig();
   const canvasDim = SCREEN_DIMENSIONS[activeDeviceType];
+  const scale = PREVIEW_SCALE * zoom;
 
   return (
     <div
       className={`screen-wrapper ${isSelected ? 'selected' : ''}`}
+      data-screen-id={screen.id}
       data-label={t('canvas.screenLabel', { n: String(index + 1) })}
       onClick={onSelect}
-      style={{ width: canvasDim.width * 0.25, height: canvasDim.height * 0.25 }}
+      style={{ width: canvasDim.width * scale, height: canvasDim.height * scale }}
     >
       <ScreenArtwork
         className="app-screen"
+        style={{ transform: `scale(${scale})` }}
         screen={screen}
         device={activeDeviceType}
         editing={{
@@ -43,7 +51,8 @@ const ScreenCard = ({ screen, index, isSelected, onSelect, onFileSelect, updateS
           onFileSelect,
           titlePlaceholder: t('content.titlePlaceholder'),
           subtitlePlaceholder: t('content.subtitlePlaceholder'),
-          displayScale: 0.25 * canvasZoom,
+          displayScale: scale,
+          canDrag,
           maxOffset: offsetLimit(activeDeviceType),
         }}
       />
@@ -56,7 +65,58 @@ const ScreenCard = ({ screen, index, isSelected, onSelect, onFileSelect, updateS
 // ---------------------------------------------------------------------------
 
 export const CanvasRenderer = () => {
-  const { screens, selectedScreenId, setSelectedScreenId, canvasZoom, updateScreen, addScreen, t, activeDeviceType, setAppError } = useConfig();
+  const { screens, selectedScreenId, setSelectedScreenId, canvasZoom, updateScreen, t, activeDeviceType, setAppError, mobileTab, rightSidebarTab } = useConfig();
+  const isMobile = useIsMobile();
+  const areaRef = React.useRef<HTMLDivElement>(null);
+  const [area, setArea] = React.useState({ width: 0, height: 0 });
+
+  React.useLayoutEffect(() => {
+    const el = areaRef.current;
+    if (!el) return;
+    const observer = new ResizeObserver(() => setArea({ width: el.clientWidth, height: el.clientHeight }));
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  // Phones show one whole screen at a time, as large as fits, with the neighbours peeking in.
+  const dim = SCREEN_DIMENSIONS[activeDeviceType];
+  const fit = Math.min((area.height - 32) / dim.height, (area.width - 64) / dim.width) / PREVIEW_SCALE;
+  const zoom = isMobile ? Math.max(0.05, fit) : canvasZoom;
+  const sidePadding = isMobile ? Math.max(0, (area.width - dim.width * PREVIEW_SCALE * zoom) / 2) : undefined;
+
+  // Phones: bring the selected screen to the middle; jump when only the size changed, glide otherwise.
+  const shown = React.useRef<string | null>(null);
+  React.useEffect(() => {
+    const el = areaRef.current;
+    const card = el?.querySelector<HTMLElement>(`[data-screen-id="${selectedScreenId}"]`);
+    if (!isMobile || !el || !card) return;
+    const left = card.offsetLeft + card.offsetWidth / 2 - el.clientWidth / 2;
+    const glide = shown.current !== selectedScreenId && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    shown.current = selectedScreenId;
+    if (Math.abs(el.scrollLeft - left) > 2) el.scrollTo({ left, behavior: glide ? 'smooth' : 'instant' });
+  }, [isMobile, selectedScreenId, zoom, area.width, screens]);
+
+  // Phones: the screen swiped into the middle becomes the selected one, so Style applies to it.
+  const settle = React.useRef(0);
+  React.useEffect(() => () => window.clearTimeout(settle.current), []);
+  const handleScroll = () => {
+    if (!isMobile) return;
+    window.clearTimeout(settle.current);
+    settle.current = window.setTimeout(() => {
+      const el = areaRef.current;
+      if (!el) return;
+      const middle = el.scrollLeft + el.clientWidth / 2;
+      const distance = (c: HTMLElement) => Math.abs(c.offsetLeft + c.offsetWidth / 2 - middle);
+      const cards = [...el.querySelectorAll<HTMLElement>('[data-screen-id]')];
+      if (!cards.length) return;
+      const nearest = cards.reduce((a, b) => (distance(b) < distance(a) ? b : a)).dataset.screenId!;
+      if (nearest !== selectedScreenId) {
+        shown.current = nearest;
+        setSelectedScreenId(nearest);
+      }
+    }, 120);
+  };
+  const canDrag = !isMobile || (mobileTab === 'customize' && rightSidebarTab === 'layout');
 
   // Arrow keys nudge the selected device (Shift for bigger steps), unless the user is typing.
   const selected = screens.find(s => s.id === selectedScreenId);
@@ -92,69 +152,26 @@ export const CanvasRenderer = () => {
   };
 
   return (
-    <div className="canvas-area">
-      <div 
-        className="canvas-transformer-outer"
-        style={{
-          width: 'fit-content',
-          height: 'fit-content',
-          display: 'flex',
-          alignItems: 'flex-start',
-          justifyContent: 'flex-start'
-        }}
-      >
-        <div
-          id="sequence-container"
-          className="sequence-container"
-          style={{ 
-            transform: `scale(${canvasZoom})`, 
-            transformOrigin: '0 0',
-            // Correct the space occupied by the element since transform doesn't affect document flow
-            marginBottom: `calc(${canvasZoom - 1} * 100%)`, // Rough approximation for height
-            marginRight: `calc(${canvasZoom - 1} * 100%)`  // Rough approximation for width
-          }}
-        >
-      {screens.map((screen, index) => (
-        <ScreenCard
-          key={screen.id}
-          screen={screen}
-          index={index}
-          isSelected={selectedScreenId === screen.id}
-          onSelect={() => setSelectedScreenId(screen.id)}
-          onFileSelect={(e) => handleFileSelect(screen.id, e)}
-          updateScreen={updateScreen}
-        />
-      ))}
-
-      {screens.length === 0 && (
-        <div className="empty-state">
-          <BrandMark size={76} className="empty-brand" />
-          <h2>{t('canvas.empty.title')}</h2>
-          <p>{t('canvas.empty.desc')}</p>
-          <div className="empty-actions">
-            <label htmlFor="batch-import-input" className="primary-btn-label large" style={{ padding: '11px 22px', fontSize: '15px' }}>
-              <ImagePlus size={17} /> {t('canvas.empty.upload')}
-            </label>
-            <button className="secondary-btn large" onClick={addScreen}>
-              {t('canvas.empty.button')}
-            </button>
-          </div>
-          <div className="steps">
-            {[1, 2, 3].map(n => (
-              <div className="step" key={n}>
-                <span className="step-number">{n}</span>
-                <strong>{t(`canvas.step${n}.title`)}</strong>
-                <span>{t(`canvas.step${n}.desc`, {
-                  device: DEVICES[activeDeviceType].label,
-                  size: acceptedSizesText(activeDeviceType),
-                })}</span>
-              </div>
-            ))}
-          </div>
+    <div className="canvas-area" ref={areaRef} onScroll={handleScroll}>
+      {screens.length === 0 ? (
+        <EmptyState areaHeight={area.height} />
+      ) : (
+        <div id="sequence-container" className="sequence-container" style={{ paddingInline: sidePadding }}>
+          {screens.map((screen, index) => (
+            <ScreenCard
+              key={screen.id}
+              screen={screen}
+              index={index}
+              isSelected={selectedScreenId === screen.id}
+              zoom={zoom}
+              canDrag={canDrag}
+              onSelect={() => setSelectedScreenId(screen.id)}
+              onFileSelect={(e) => handleFileSelect(screen.id, e)}
+              updateScreen={updateScreen}
+            />
+          ))}
         </div>
       )}
-        </div>
-      </div>
     </div>
   );
 };

@@ -507,7 +507,7 @@ export const translations: Record<string, Partial<Record<Exclude<Lang, 'en'>, Re
     de: {
       summary: 'KI-Agenten können deine Screenshots jetzt erstellen.',
       notes: [
-        'MCP-Server: Claude, Cursor und andere KI-Agenten können gebrandete Screenshot-Sets erzeugen – gehostet unter screenshots.linkandreas.de/mcp oder lokal ausgeführt.',
+        'MCP-Server: Claude, Cursor und andere KI-Agenten können gebrandete Screenshot-Sets erzeugen – gehostet unter storyframe.linkandreas.de/mcp oder lokal ausgeführt.',
         'Acht Schriften für Überschriften und Beschreibungen zur Auswahl.',
         'Neues Editor-Design und selbst gehostete Schriften.',
       ],
@@ -515,7 +515,7 @@ export const translations: Record<string, Partial<Record<Exclude<Lang, 'en'>, Re
     fr: {
       summary: 'Les agents d’IA peuvent désormais créer tes captures d’écran.',
       notes: [
-        'Serveur MCP, hébergé sur screenshots.linkandreas.de/mcp ou exécuté localement : Claude, Cursor et d’autres agents d’IA peuvent générer des séries de captures d’écran à l’image de ta marque.',
+        'Serveur MCP, hébergé sur storyframe.linkandreas.de/mcp ou exécuté localement : Claude, Cursor et d’autres agents d’IA peuvent générer des séries de captures d’écran à l’image de ta marque.',
         'Choisis parmi huit polices pour les titres et les descriptions.',
         'Nouveau design de l’éditeur et polices auto-hébergées.',
       ],
@@ -523,7 +523,7 @@ export const translations: Record<string, Partial<Record<Exclude<Lang, 'en'>, Re
     es: {
       summary: 'Ahora los agentes de IA pueden crear tus capturas de pantalla.',
       notes: [
-        'Servidor MCP, alojado en screenshots.linkandreas.de/mcp o ejecutado localmente: Claude, Cursor y otros agentes de IA pueden generar series de capturas de pantalla con tu marca.',
+        'Servidor MCP, alojado en storyframe.linkandreas.de/mcp o ejecutado localmente: Claude, Cursor y otros agentes de IA pueden generar series de capturas de pantalla con tu marca.',
         'Elige entre ocho tipografías para títulos y descripciones.',
         'Nuevo diseño del editor y fuentes autoalojadas.',
       ],
@@ -531,7 +531,7 @@ export const translations: Record<string, Partial<Record<Exclude<Lang, 'en'>, Re
     it: {
       summary: 'Ora gli agenti di IA possono creare i tuoi screenshot.',
       notes: [
-        'Server MCP, ospitato su screenshots.linkandreas.de/mcp o eseguito in locale: Claude, Cursor e altri agenti di IA possono generare set di screenshot con il tuo brand.',
+        'Server MCP, ospitato su storyframe.linkandreas.de/mcp o eseguito in locale: Claude, Cursor e altri agenti di IA possono generare set di screenshot con il tuo brand.',
         'Scegli tra otto caratteri tipografici per titoli e descrizioni.',
         'Nuovo design dell’editor e font ospitati sul nostro server.',
       ],
@@ -539,7 +539,7 @@ export const translations: Record<string, Partial<Record<Exclude<Lang, 'en'>, Re
     ja: {
       summary: 'AI エージェントがスクリーンショットを作成できるようになりました。',
       notes: [
-        'MCP サーバー：Claude、Cursor などの AI エージェントが、ブランドに合わせたスクリーンショットセットを生成できます。screenshots.linkandreas.de/mcp でホストされているものを使うほか、ローカルで実行することもできます。',
+        'MCP サーバー：Claude、Cursor などの AI エージェントが、ブランドに合わせたスクリーンショットセットを生成できます。storyframe.linkandreas.de/mcp でホストされているものを使うほか、ローカルで実行することもできます。',
         '見出しと説明文に使える8種類の書体から選べます。',
         'エディタの新デザインと、セルフホストのフォント。',
       ],
@@ -547,7 +547,7 @@ export const translations: Record<string, Partial<Record<Exclude<Lang, 'en'>, Re
     zh: {
       summary: 'AI 智能体现在可以为你制作截图了。',
       notes: [
-        'MCP 服务器：Claude、Cursor 和其他 AI 智能体可以生成带有品牌风格的整套截图，可使用托管在 screenshots.linkandreas.de/mcp 上的版本，也可在本地运行。',
+        'MCP 服务器：Claude、Cursor 和其他 AI 智能体可以生成带有品牌风格的整套截图，可使用托管在 storyframe.linkandreas.de/mcp 上的版本，也可在本地运行。',
         '可为标题和描述从八种字体中选择。',
         '全新的编辑器设计和自托管字体。',
       ],
@@ -555,7 +555,7 @@ export const translations: Record<string, Partial<Record<Exclude<Lang, 'en'>, Re
     'pt-br': {
       summary: 'Agentes de IA agora podem criar suas capturas de tela.',
       notes: [
-        'Servidor MCP: Claude, Cursor e outros agentes de IA podem gerar conjuntos de capturas de tela com a sua marca, hospedados em screenshots.linkandreas.de/mcp ou executados localmente.',
+        'Servidor MCP: Claude, Cursor e outros agentes de IA podem gerar conjuntos de capturas de tela com a sua marca, hospedados em storyframe.linkandreas.de/mcp ou executados localmente.',
         'Escolha entre oito fontes para títulos e descrições.',
         'Novo design do editor e fontes hospedadas no próprio servidor.',
       ],
@@ -563,7 +563,7 @@ export const translations: Record<string, Partial<Record<Exclude<Lang, 'en'>, Re
     nl: {
       summary: 'AI-agents kunnen nu je screenshots maken.',
       notes: [
-        'MCP-server: Claude, Cursor en andere AI-agents kunnen screenshotsets in je eigen huisstijl genereren, gehost op screenshots.linkandreas.de/mcp of lokaal uitgevoerd.',
+        'MCP-server: Claude, Cursor en andere AI-agents kunnen screenshotsets in je eigen huisstijl genereren, gehost op storyframe.linkandreas.de/mcp of lokaal uitgevoerd.',
         'Kies uit acht lettertypen voor koppen en beschrijvingen.',
         'Nieuw editorontwerp en zelf gehoste lettertypen.',
       ],
@@ -571,7 +571,7 @@ export const translations: Record<string, Partial<Record<Exclude<Lang, 'en'>, Re
     ko: {
       summary: '이제 AI 에이전트가 스크린샷을 만들어 줄 수 있어요.',
       notes: [
-        'MCP 서버: Claude, Cursor 등 AI 에이전트가 브랜드에 맞춘 스크린샷 세트를 렌더링할 수 있어요. screenshots.linkandreas.de/mcp에서 호스팅되는 서버를 쓰거나 로컬에서 실행할 수 있어요.',
+        'MCP 서버: Claude, Cursor 등 AI 에이전트가 브랜드에 맞춘 스크린샷 세트를 렌더링할 수 있어요. storyframe.linkandreas.de/mcp에서 호스팅되는 서버를 쓰거나 로컬에서 실행할 수 있어요.',
         '헤드라인과 설명에 쓸 서체 8가지 중에서 고를 수 있어요.',
         '새로운 편집기 디자인과 자체 호스팅 서체.',
       ],
@@ -579,37 +579,37 @@ export const translations: Record<string, Partial<Record<Exclude<Lang, 'en'>, Re
     ru: {
       summary: 'Теперь ИИ-агенты могут создавать твои скриншоты.',
       notes: [
-        'MCP-сервер: Claude, Cursor и другие ИИ-агенты могут создавать фирменные наборы скриншотов — на сервере screenshots.linkandreas.de/mcp или локально.',
+        'MCP-сервер: Claude, Cursor и другие ИИ-агенты могут создавать фирменные наборы скриншотов — на сервере storyframe.linkandreas.de/mcp или локально.',
         'Восемь шрифтов на выбор для заголовков и описаний.',
         'Новый дизайн редактора и шрифты на собственном сервере.',
       ],
     },
   },
   '1.8.0': {
-    de: { notes: ['Die App läuft jetzt auf einem eigenen Server unter screenshots.linkandreas.de.'] },
-    fr: { notes: ['L’app fonctionne désormais sur son propre serveur, à l’adresse screenshots.linkandreas.de.'] },
-    es: { notes: ['La app ahora funciona en su propio servidor en screenshots.linkandreas.de.'] },
-    it: { notes: ['L’app ora gira su un proprio server all’indirizzo screenshots.linkandreas.de.'] },
-    ja: { notes: ['アプリが専用サーバー（screenshots.linkandreas.de）で動作するようになりました。'] },
-    zh: { notes: ['应用现在运行在位于 screenshots.linkandreas.de 的独立服务器上。'] },
+    de: { notes: ['Die App läuft jetzt auf einem eigenen Server unter storyframe.linkandreas.de.'] },
+    fr: { notes: ['L’app fonctionne désormais sur son propre serveur, à l’adresse storyframe.linkandreas.de.'] },
+    es: { notes: ['La app ahora funciona en su propio servidor en storyframe.linkandreas.de.'] },
+    it: { notes: ['L’app ora gira su un proprio server all’indirizzo storyframe.linkandreas.de.'] },
+    ja: { notes: ['アプリが専用サーバー（storyframe.linkandreas.de）で動作するようになりました。'] },
+    zh: { notes: ['应用现在运行在位于 storyframe.linkandreas.de 的独立服务器上。'] },
     'pt-br': {
       notes: [
-        'O app agora funciona em um servidor próprio, em screenshots.linkandreas.de.',
+        'O app agora funciona em um servidor próprio, em storyframe.linkandreas.de.',
       ],
     },
     nl: {
       notes: [
-        'De app draait nu op een eigen server op screenshots.linkandreas.de.',
+        'De app draait nu op een eigen server op storyframe.linkandreas.de.',
       ],
     },
     ko: {
       notes: [
-        '이제 앱이 screenshots.linkandreas.de의 자체 서버에서 실행돼요.',
+        '이제 앱이 storyframe.linkandreas.de의 자체 서버에서 실행돼요.',
       ],
     },
     ru: {
       notes: [
-        'Приложение теперь работает на собственном сервере по адресу screenshots.linkandreas.de.',
+        'Приложение теперь работает на собственном сервере по адресу storyframe.linkandreas.de.',
       ],
     },
   },

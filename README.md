@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://screenshots.linkandreas.de/">
+  <a href="https://storyframe.linkandreas.de/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/readme/hero-dark.png">
       <img src="docs/readme/hero-light.png" alt="Storyframe: your app's story, frame by frame. App Store screenshots for iPhone, iPad, Mac and Apple Watch." width="100%">
@@ -8,14 +8,14 @@
 </p>
 
 <p align="center">
-  <a href="https://screenshots.linkandreas.de/"><img src="https://img.shields.io/badge/Open_Storyframe-5856D6?style=for-the-badge" alt="Open Storyframe"></a>
+  <a href="https://storyframe.linkandreas.de/"><img src="https://img.shields.io/badge/Open_Storyframe-16191B?style=for-the-badge" alt="Open Storyframe"></a>
   <a href="#-for-ai-agents-mcp"><img src="https://img.shields.io/badge/MCP-ready-5856D6?style=for-the-badge" alt="MCP ready"></a>
   <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.13.0-1d1d1f?style=for-the-badge" alt="Version 1.13.0"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1d1d1f?style=for-the-badge" alt="MIT license"></a>
 </p>
 
 <p align="center">
-  <a href="https://screenshots.linkandreas.de/"><b>Open the app</b></a> ·
+  <a href="https://storyframe.linkandreas.de/"><b>Open the app</b></a> ·
   <a href="#-features">Features</a> ·
   <a href="#-every-app-store-slot">Devices</a> ·
   <a href="#-for-ai-agents-mcp">AI agents</a> ·
@@ -82,12 +82,12 @@ agent can turn your app's raw screenshots into a complete, branded set.
 
 ```bash
 # Claude Code
-claude mcp add --transport http storyframe https://screenshots.linkandreas.de/mcp
+claude mcp add --transport http storyframe https://storyframe.linkandreas.de/mcp
 ```
 
 - **Claude (web and desktop):** *Settings → Connectors → Add custom connector* with
-  `https://screenshots.linkandreas.de/mcp`.
-- **Cursor:** add `{"mcpServers": {"storyframe": {"url": "https://screenshots.linkandreas.de/mcp"}}}`
+  `https://storyframe.linkandreas.de/mcp`.
+- **Cursor:** add `{"mcpServers": {"storyframe": {"url": "https://storyframe.linkandreas.de/mcp"}}}`
   to `.cursor/mcp.json`.
 
 The hosted server can't read files on your machine: pass screenshots as https URLs, or upload them
@@ -95,7 +95,7 @@ first and use the returned reference. Results come back as download links (each 
 that expire after an hour.
 
 ```bash
-curl -s --data-binary @screen.png https://screenshots.linkandreas.de/mcp/uploads
+curl -s --data-binary @screen.png https://storyframe.linkandreas.de/mcp/uploads
 # → {"image":"upload:…","width":1320,"height":2868,"expiresAt":"…"}
 ```
 
@@ -172,7 +172,7 @@ The Hostinger VPS only receives `compose.yaml` in `~/appstore-screenshot-generat
 images and restarts the containers. They publish no ports: they join the shared Docker network
 `web`, where the `cloudflared` container reaches the editor at
 `http://appstore-screenshot-generator:32775` and serves it with HTTPS at
-<https://screenshots.linkandreas.de>.
+<https://storyframe.linkandreas.de>.
 
 Repository secrets: `HOSTINGER_HOST`, `HOSTINGER_USERNAME`, `HOSTINGER_SSH_KEY`.
 

@@ -4,6 +4,17 @@ All notable changes to Storyframe (formerly the App Store Screenshot Generator).
 generated from this file, so keep the format: `## [version] - YYYY-MM-DD`, an optional one-line
 summary, then `- ` bullets.
 
+## [Unreleased]
+
+A new look, and an editor that works properly on phones.
+
+- On phones you see one whole screen at a time and swipe to the next. It stays in view while you change its text, background or device.
+- Exporting on a phone works: before, the ZIP was empty. The Export button is now always in the top bar.
+- Move and delete screens on a phone with the buttons under the canvas. Swiping no longer moves the device by accident.
+- Larger buttons and fields on touch screens.
+- New design with its own typeface and icon. The start page shows the three steps as App Store screenshots and replaces the welcome tour.
+- Storyframe has moved to storyframe.linkandreas.de.
+
 ## [1.13.0] - 2026-11-21
 
 Storyframe now speaks eleven languages.
@@ -54,13 +65,13 @@ A cleaner, Apple-style editor.
 
 AI agents can now create your screenshots.
 
-- MCP server: Claude, Cursor and other AI agents can render branded screenshot sets, hosted at screenshots.linkandreas.de/mcp or run locally.
+- MCP server: Claude, Cursor and other AI agents can render branded screenshot sets, hosted at storyframe.linkandreas.de/mcp or run locally.
 - Choose from eight typefaces for headlines and descriptions.
 - New editor design and self-hosted fonts.
 
 ## [1.8.0] - 2026-09-28
 
-- The app now runs on its own server at screenshots.linkandreas.de.
+- The app now runs on its own server at storyframe.linkandreas.de.
 
 ## [1.7.1] - 2026-04-13
 

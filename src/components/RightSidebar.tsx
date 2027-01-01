@@ -1,6 +1,7 @@
 import React from 'react';
-import { MousePointerClick, Palette, Smartphone, Type, Copy, Check } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { checkScreenshot } from '../utils/imageValidation';
+import { useIsMobile } from '../hooks/useIsMobile';
 import { useConfig } from '../store/ConfigContext';
 import { TextPanel } from './inspector/TextPanel';
 import { BackgroundPanel } from './inspector/BackgroundPanel';
@@ -21,6 +22,7 @@ export const RightSidebar = () => {
     t
   } = useConfig();
 
+  const isMobile = useIsMobile();
   const [isDragging, setIsDragging] = React.useState(false);
   const [dragHeight, setDragHeight] = React.useState(mobileSheetHeight);
 
@@ -102,10 +104,26 @@ export const RightSidebar = () => {
     e.target.value = '';
   };
 
+  // Pinned below the tabs' content; on phones, where the sheet is short, at the end of it.
+  const applyToAll = selectedScreen && (
+    <div className="inspector-footer">
+      <button
+        className="secondary-btn"
+        onClick={() => setAppliedCount(applyStyleToAll(selectedScreen.id))}
+        title={t('apply.hint')}
+      >
+        {appliedCount !== null
+          ? <><Check size={15} /> {t('apply.done', { n: String(appliedCount) })}</>
+          : t('apply.all')}
+      </button>
+      <p className="hint">{t('apply.hint')}</p>
+    </div>
+  );
+
   const TABS = [
-    { id: 'content' as const, label: t('tabs.content'), Icon: Type },
-    { id: 'style' as const, label: t('tabs.style'), Icon: Palette },
-    { id: 'layout' as const, label: t('tabs.layout'), Icon: Smartphone },
+    { id: 'content' as const, label: t('tabs.content') },
+    { id: 'style' as const, label: t('tabs.style') },
+    { id: 'layout' as const, label: t('tabs.layout') },
   ];
 
   return (
@@ -131,17 +149,14 @@ export const RightSidebar = () => {
       </div>
 
       {!selectedScreen ? (
-        <div className="empty-state" style={{ flex: 1, justifyContent: 'center', padding: '40px 28px' }}>
-          <div className="empty-icon" style={{ width: 56, height: 56, borderRadius: 14, background: 'var(--fill)', color: 'var(--text-muted)', boxShadow: 'none' }}>
-            <MousePointerClick size={26} strokeWidth={1.75} />
-          </div>
-          <h2 style={{ fontSize: '17px', fontWeight: 600 }}>{t('sidebar.selectScreen')}</h2>
-          <p style={{ fontSize: '13px', margin: 0 }}>{t('sidebar.selectDesc')}</p>
+        <div className="nothing-selected">
+          <h2>{t('sidebar.selectScreen')}</h2>
+          <p>{t('sidebar.selectDesc')}</p>
         </div>
       ) : (
         <>
-          <div className="tabs segmented" role="tablist">
-            {TABS.map(({ id, label, Icon }) => (
+          <div className="tabs" role="tablist">
+            {TABS.map(({ id, label }) => (
               <button
                 key={id}
                 role="tab"
@@ -149,7 +164,7 @@ export const RightSidebar = () => {
                 className={rightSidebarTab === id ? 'active' : ''}
                 onClick={() => setRightSidebarTab(id)}
               >
-                <Icon size={14} /> {label}
+                {label}
               </button>
             ))}
           </div>
@@ -164,20 +179,10 @@ export const RightSidebar = () => {
             {rightSidebarTab === 'layout' && (
               <DevicePanel screen={selectedScreen} device={activeDeviceType} update={u => updateScreen(selectedScreen.id, u)} onUpload={handleImageUpload} t={t} />
             )}
+            {isMobile && applyToAll}
           </div>
 
-          <div className="inspector-footer">
-            <button
-              className="secondary-btn"
-              onClick={() => setAppliedCount(applyStyleToAll(selectedScreen.id))}
-              title={t('apply.hint')}
-            >
-              {appliedCount !== null
-                ? <><Check size={15} /> {t('apply.done', { n: String(appliedCount) })}</>
-                : <><Copy size={14} /> {t('apply.all')}</>}
-            </button>
-            <p className="hint" style={{ textAlign: 'center' }}>{t('apply.hint')}</p>
-          </div>
+          {!isMobile && applyToAll}
         </>
       )}
     </div>
