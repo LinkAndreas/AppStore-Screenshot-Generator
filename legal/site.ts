@@ -16,7 +16,7 @@ export const site = {
   },
 
   /** Effective date of the legal pages (ISO). Update whenever their text changes. */
-  legalEffectiveDate: '2026-11-21',
+  legalEffectiveDate: '2027-01-02',
 };
 
 /**
